@@ -32,6 +32,8 @@ Die alten Rollennamen (`--tusche`, `--graphit`, `--karmin` …) bleiben als Alia
 - **Bogen und Rahmen**: `.bogen` > `.rahmen` umschließt jede Seite, Feldziffern 1 bis 6 und A bis E am Rand (ab 700 px ausgeblendet).
 - **Blatt**: jeder Abschnitt ist ein `.blatt` mit Linie unten und „Blatt n von 5“ rechts.
 - **Fig.**: Zeichnungen als Inline-SVG, Tusche-Linien, Schraffur als Füllung, Hinweislinien in Orange, Nummer in Tinte.
+- **Umschalter in Fig. 1**: „Mit Mängeln / Behoben“, die einzige größere Bewegung der Seite; behobene Stellen werden Tusche statt Orange.
+- **Formulare**: eckige Felder mit 1 px Tusche, Beschriftung immer sichtbar darüber, Fehlertext unter dem Feld.
 - **Befundliste**: Knöpfe mit `aria-pressed`, heben die Stelle in Fig. 1 hervor.
 - **Schriftfeld**: Tabelle mit Rahmen für Fakten zum Prüfauftrag.
 - **Stückliste**: Pakete als Tabelle, gewählte Zeile mit 2 px Rahmen und oranger Marke.

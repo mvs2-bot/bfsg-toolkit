@@ -7,6 +7,8 @@
   <meta name="description" content="Wir prüfen den Kaufprozess Ihres Onlineshops nach WCAG 2.1 AA und dem Barrierefreiheitsstärkungsgesetz (BFSG): verständlicher Bericht, konkrete Lösungen, Festpreise.">
   <link rel="canonical" href="https://bfsg-checkup.de/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#e6edee">
   <link rel="preload" href="schrift/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="schrift/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -16,6 +18,28 @@
   <meta property="og:url" content="https://bfsg-checkup.de/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="bfsg-checkup.de">
+  <meta property="og:image" content="https://bfsg-checkup.de/vorschau.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zeichnung einer Checkout-Seite mit drei nummerierten Barrieren, daneben die Frage: Ist Ihr Onlineshop barrierefrei nach BFSG?">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "BFSG-Check für Onlineshops",
+    "serviceType": "Prüfung der Barrierefreiheit nach WCAG 2.1 AA",
+    "url": "https://bfsg-checkup.de/",
+    "areaServed": "DE",
+    "provider": { "@type": "Organization", "name": "bfsg-checkup.de", "url": "https://bfsg-checkup.de/", "email": "kontakt@bfsg-checkup.de" },
+    "offers": [
+      { "@type": "Offer", "name": "Quick-Check", "price": "390", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Fix-Paket", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "1500", "priceCurrency": "EUR" } },
+      { "@type": "Offer", "name": "Monitoring", "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "49", "priceCurrency": "EUR", "unitText": "Monat" } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -57,56 +81,59 @@
               </div>
             </div>
             <figure class="zeichnung">
-              <figcaption class="figur-titel">Fig. 1, Checkout eines Beispielshops <span>Ansicht von vorn</span></figcaption>
-              <svg viewBox="0 0 720 440" role="img" aria-labelledby="fig1-t">
+              <figcaption class="figur-titel">Fig. 1, Checkout eines Beispielshops
+                <span class="umschalter" role="group" aria-label="Zustand in der Zeichnung" data-umschalter hidden>
+                  <button type="button" data-zustand="mangel" aria-pressed="true">Mit Mängeln</button>
+                  <button type="button" data-zustand="behoben" aria-pressed="false">Behoben</button>
+                </span>
+              </figcaption>
+              <svg viewBox="-46 0 632 440" role="img" aria-labelledby="fig1-t">
                 <title id="fig1-t">Strichzeichnung einer Checkout-Seite mit drei nummerierten Barrieren: Feld ohne Beschriftung, Knopf mit zu schwachem Kontrast, Produktbild ohne Alternativtext.</title>
                 <defs>
                   <pattern id="schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="schraffur-linie" stroke-width="1"/></pattern>
                   <pattern id="schraffur-dicht" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="4" class="schraffur-fein" stroke-width="1.2"/></pattern>
                 </defs>
                 <!-- Browserrahmen -->
-                <rect class="t" x="10" y="10" width="560" height="420"/>
-                <line class="t" x1="10" y1="40" x2="570" y2="40"/>
-                <circle class="d" cx="28" cy="25" r="5"/><circle class="d" cx="46" cy="25" r="5"/><circle class="d" cx="64" cy="25" r="5"/>
-                <rect class="d" x="90" y="17" width="300" height="16" rx="2"/>
-                <!-- Shopkopf und Schritte -->
-                <rect class="d" x="34" y="58" width="90" height="18"/>
-                <text class="txt" x="34" y="104">Warenkorb</text><text class="txt" x="114" y="104">Adresse</text><text class="txt" x="182" y="104">Zahlung</text>
-                <line class="t" x1="34" y1="114" x2="246" y2="114"/>
-                <line x1="34" y1="114" x2="164" y2="114" stroke="currentColor" stroke-width="4"/>
+                <rect class="t blattgrund" x="1" y="8" width="538" height="424"/>
+                <line class="t" x1="1" y1="40" x2="539" y2="40"/>
+                <circle class="d" cx="20" cy="24" r="5"/><circle class="d" cx="38" cy="24" r="5"/><circle class="d" cx="56" cy="24" r="5"/>
+                <rect class="d" x="82" y="16" width="260" height="16" rx="2"/>
                 <!-- Formular -->
-                <text class="txt" x="34" y="148">Vorname</text><rect class="t" x="34" y="156" width="150" height="30"/>
-                <text class="txt" x="200" y="148">Nachname</text><rect class="t" x="200" y="156" width="150" height="30"/>
+                <text class="txt-gross" x="30" y="80">Kasse</text>
+                <text class="txt" x="30" y="114">Vorname</text><rect class="t" x="30" y="122" width="140" height="34"/>
+                <text class="txt" x="186" y="114">Nachname</text><rect class="t" x="186" y="122" width="140" height="34"/>
                 <g data-teil="1">
-                  <rect class="t teil" x="34" y="208" width="316" height="30"/>
-                  <path class="leiter" d="M350 223 C 372 223, 362 118, 420 118 S 600 100, 640 96"/>
-                  <circle cx="350" cy="223" r="3" class="punkt"/>
-                  <text class="ziffer" x="648" y="103">1</text>
+                  <text class="txt nachher" x="30" y="184">E-Mail</text>
+                  <rect class="t teil" x="30" y="192" width="296" height="34"/>
+                  <path class="leiter" d="M30 209H-14"/>
+                  <circle cx="30" cy="209" r="3.5" class="punkt"/>
+                  <text class="ziffer" x="-20" y="218" text-anchor="end">1</text>
                 </g>
-                <text class="txt" x="34" y="264">Straße und Hausnummer</text><rect class="t" x="34" y="272" width="316" height="30"/>
+                <text class="txt" x="30" y="254">Straße und Hausnummer</text><rect class="t" x="30" y="262" width="296" height="34"/>
                 <g data-teil="2">
-                  <rect class="teil" x="34" y="330" width="150" height="40" fill="url(#schraffur-dicht)" stroke="currentColor" stroke-width="1.6"/>
-                  <text x="109" y="355" text-anchor="middle" class="txt-blass">Weiter</text>
-                  <path class="leiter" d="M184 350 C 330 380, 520 350, 640 296"/>
-                  <circle cx="184" cy="350" r="3" class="punkt"/>
-                  <text class="ziffer" x="648" y="303">2</text>
+                  <rect class="teil vorher" x="30" y="330" width="150" height="48" fill="url(#schraffur-dicht)" stroke="currentColor" stroke-width="1.6"/>
+                  <text x="105" y="360" text-anchor="middle" class="txt-blass vorher">Weiter</text>
+                  <rect class="teil nachher knopf-behoben" x="30" y="330" width="150" height="48"/>
+                  <text x="105" y="360" text-anchor="middle" class="txt-hell nachher">Weiter</text>
+                  <path class="leiter" d="M30 354H-14"/>
+                  <circle cx="30" cy="354" r="3.5" class="punkt"/>
+                  <text class="ziffer" x="-20" y="363" text-anchor="end">2</text>
                 </g>
                 <!-- Bestellübersicht -->
-                <rect class="d" x="384" y="140" width="164" height="232"/>
+                <rect class="d" x="352" y="92" width="164" height="286"/>
                 <g data-teil="3">
-                  <rect class="teil" x="398" y="154" width="64" height="64" fill="url(#schraffur)" stroke="currentColor" stroke-width="1.6"/>
-                  <path class="leiter" d="M462 186 C 540 186, 560 200, 640 200"/>
-                  <circle cx="462" cy="186" r="3" class="punkt"/>
-                  <text class="ziffer" x="648" y="207">3</text>
+                  <rect class="teil" x="366" y="106" width="96" height="96" fill="url(#schraffur)" stroke="currentColor" stroke-width="1.6"/>
+                  <path class="hemd" d="M398 128l-16 12 8 12 7-4v34h34v-34l7 4 8-12-16-12c-4 8-28 8-32 0z"/>
+                  <text class="txt nachher" x="366" y="224">„Shirt, blau“</text>
+                  <path class="leiter" d="M462 154H552"/>
+                  <circle cx="462" cy="154" r="3.5" class="punkt"/>
+                  <text class="ziffer" x="560" y="163">3</text>
                 </g>
-                <line class="d" x1="474" y1="166" x2="534" y2="166"/><line class="d" x1="474" y1="180" x2="516" y2="180"/>
-                <line class="d" x1="398" y1="300" x2="534" y2="300"/>
-                <line class="d" x1="398" y1="320" x2="460" y2="320"/><line class="d" x1="500" y1="320" x2="534" y2="320"/>
-                <line class="t" x1="398" y1="344" x2="470" y2="344"/><line class="t" x1="500" y1="344" x2="534" y2="344"/>
-                <!-- Bemaßung -->
-                <line class="d" x1="10" y1="440" x2="570" y2="440"/>
+                <line class="d" x1="366" y1="250" x2="502" y2="250"/><line class="d" x1="366" y1="268" x2="450" y2="268"/>
+                <line class="d" x1="366" y1="318" x2="430" y2="318"/><line class="d" x1="466" y1="318" x2="502" y2="318"/>
+                <line class="t" x1="366" y1="344" x2="440" y2="344"/><line class="t" x1="466" y1="344" x2="502" y2="344"/>
               </svg>
-              <p class="figur-fuss">Beispielbefunde aus unserem absichtlich fehlerhaften Demo-Shop. Wählen Sie eine Nummer, um die Stelle in der Zeichnung zu sehen.</p>
+              <p class="figur-fuss">Beispielbefunde aus unserem absichtlich fehlerhaften Demo-Shop. Wählen Sie einen Befund, um die Stelle in der Zeichnung zu sehen.</p>
             </figure>
           </div>
 
@@ -153,31 +180,51 @@
         <section class="blatt" aria-labelledby="warum">
           <div class="blatt-titel"><h2 id="warum">Warum das Thema jetzt wichtig ist</h2><span class="blattnr">Blatt 2 von 5</span></div>
           <div class="anmerkungen">
-            <div><h3>Pflicht für viele Shops</h3><p>Seit dem 28. Juni 2025 müssen Onlineshops für Verbraucher barrierefrei sein. Ausgenommen sind nur Kleinstunternehmen mit weniger als 10 Beschäftigten und höchstens 2 Mio. € Jahresumsatz.</p></div>
+            <div><h3>Pflicht für viele Shops</h3><p>Seit dem 28. Juni 2025 müssen Onlineshops für Verbraucher barrierefrei sein. Ausgenommen sind nur Kleinstunternehmen mit weniger als 10 Beschäftigten und höchstens 2&nbsp;Mio.&nbsp;€ Jahresumsatz oder Bilanzsumme.</p></div>
             <div><h3>Behörden und Abmahnungen</h3><p>Die Marktüberwachung kann Mängel beanstanden und Bußgelder verhängen. Dazu kommen Abmahnungen von Mitbewerbern und Verbänden.</p></div>
             <div><h3>Mehr Kundschaft</h3><p>Gute Kontraste, klare Formulare und Tastaturbedienung machen das Einkaufen für alle leichter, besonders auf dem Handy.</p></div>
           </div>
+          <form class="betroffen" data-betroffen aria-labelledby="betroffen-titel" hidden>
+            <div class="betroffen-kopf">
+              <h3 id="betroffen-titel">Gilt das BFSG für Ihren Shop?</h3>
+              <p>Drei Fragen, sofort eine erste Einschätzung. Ihre Antworten bleiben in Ihrem Browser.</p>
+            </div>
+            <div class="fragen">
+              <fieldset><legend>Verkaufen Sie an Verbraucher?</legend>
+                <label><input type="radio" name="verbraucher" value="ja"> Ja, auch</label>
+                <label><input type="radio" name="verbraucher" value="nein"> Nein, nur an Firmen</label></fieldset>
+              <fieldset><legend>Wie viele Beschäftigte haben Sie?</legend>
+                <label><input type="radio" name="personen" value="klein"> Weniger als 10</label>
+                <label><input type="radio" name="personen" value="gross"> 10 oder mehr</label></fieldset>
+              <fieldset><legend>Liegt Ihr Jahresumsatz oder Ihre Bilanzsumme bei höchstens 2&nbsp;Mio.&nbsp;€?</legend>
+                <label><input type="radio" name="umsatz" value="klein"> Ja, eins von beiden</label>
+                <label><input type="radio" name="umsatz" value="gross"> Nein, beide liegen darüber</label></fieldset>
+            </div>
+            <div class="urteil" role="status" data-urteil><p>Beantworten Sie die Fragen, dann steht hier das Ergebnis.</p></div>
+          </form>
           <div class="schnitt">
             <div>
               <h3>Warum ein Overlay-Plugin nicht reicht</h3>
               <p>Ein Overlay legt sich per Skript über den Shop. Die Fehler im Code darunter bleiben bestehen. Wir finden die Ursachen und beheben sie direkt im Shop, dauerhaft.</p>
             </div>
-            <figure>
-              <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-t">
-                <title id="fig2-t">Schnittzeichnung: Links liegt eine Overlay-Schicht über dem Shop-Code, die drei Fehler darunter bleiben. Rechts ist der Shop-Code selbst korrigiert, ohne Fehler.</title>
-                <defs><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="schraffur-linie" stroke-width="1"/></pattern></defs>
+            <figure class="fig2">
+              <svg viewBox="0 0 292 230" role="img" aria-labelledby="fig2a-t">
+                <title id="fig2a-t">Fig. 2a, Overlay-Plugin: Eine Overlay-Schicht liegt über dem Shop-Code, die drei Fehler darunter bleiben bestehen.</title>
+                <defs><pattern id="s2a" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="schraffur-linie" stroke-width="1"/></pattern></defs>
                 <text class="txt" x="0" y="18">Fig. 2a, Overlay-Plugin</text>
-                <rect x="0" y="40" width="290" height="34" class="overlay-flaeche" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>
+                <rect x="1" y="40" width="290" height="34" class="overlay-flaeche" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>
                 <text class="txt-k" x="12" y="62">Overlay-Skript</text>
-                <rect x="0" y="100" width="290" height="70" fill="url(#s2)" stroke="currentColor" stroke-width="1.6"/>
-                <text class="txt-k" x="12" y="194">Shop-Code</text>
-                <g class="kreuze" stroke-width="3" stroke-linecap="square"><path d="M52 124l18 18M70 124l-18 18"/><path d="M136 124l18 18M154 124l-18 18"/><path d="M220 124l18 18M238 124l-18 18"/></g>
-                <text class="txt-k" x="0" y="222">Fehler bleiben bestehen</text>
-                <text class="txt" x="350" y="18">Fig. 2b, unsere Prüfung</text>
-                <rect x="350" y="100" width="290" height="70" fill="url(#s2)" stroke="currentColor" stroke-width="1.6"/>
-                <text class="txt-k" x="362" y="194">Shop-Code, korrigiert</text>
-                <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M400 133l7 7 13-14"/><path d="M484 133l7 7 13-14"/><path d="M568 133l7 7 13-14"/></g>
-                <text class="txt-k" x="350" y="222">Ursache im Code behoben</text>
+                <rect x="1" y="100" width="290" height="70" fill="url(#s2a)" stroke="currentColor" stroke-width="1.6"/>
+                <text class="txt-k" x="1" y="194">Shop-Code: Fehler bleiben bestehen</text>
+                <g class="kreuze" stroke-width="3" stroke-linecap="square"><path d="M52 126l18 18M70 126l-18 18"/><path d="M136 126l18 18M154 126l-18 18"/><path d="M220 126l18 18M238 126l-18 18"/></g>
+              </svg>
+              <svg viewBox="0 0 292 230" role="img" aria-labelledby="fig2b-t">
+                <title id="fig2b-t">Fig. 2b, unsere Prüfung: Der Shop-Code selbst ist korrigiert, ohne Fehler und ohne zusätzliche Schicht.</title>
+                <defs><pattern id="s2b" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="schraffur-linie" stroke-width="1"/></pattern></defs>
+                <text class="txt" x="0" y="18">Fig. 2b, unsere Prüfung</text>
+                <rect x="1" y="100" width="290" height="70" fill="url(#s2b)" stroke="currentColor" stroke-width="1.6"/>
+                <text class="txt-k" x="1" y="194">Shop-Code: Ursache behoben</text>
+                <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M50 135l7 7 13-14"/><path d="M134 135l7 7 13-14"/><path d="M218 135l7 7 13-14"/></g>
               </svg>
             </figure>
           </div>
@@ -191,35 +238,55 @@
             <li><h3>Verständlicher Bericht</h3><p>Ein PDF, sortiert nach Priorität: Was ist das Problem, wo tritt es auf, wie dringend ist es und wie wird es behoben.</p></li>
             <li><h3>Umsetzung</h3><p>Auf Wunsch setzen wir die Lösungen um oder liefern sie Ihrer Agentur zu. Danach prüfen wir erneut und erstellen Ihre Erklärung zur Barrierefreiheit.</p></li>
           </ol>
-          <p class="zusatz"><a class="knopf knopf-leer" href="beispielbericht.pdf">Beispielbericht ansehen (PDF, 140 KB)</a> <span>Erstellt für einen absichtlich fehlerhaften Demo-Shop.</span></p>
+          <div class="auszug">
+            <div>
+              <h3>So sieht ein Befund im Bericht aus</h3>
+              <p>Problem, Auswirkung, Lösung und Fundstelle in klarer Sprache. Ihre Agentur kann direkt damit arbeiten. Der Auszug stammt aus dem Bericht zu unserem absichtlich fehlerhaften Demo-Shop.</p>
+              <a class="knopf knopf-leer" href="beispielbericht.pdf">Ganzen Beispielbericht ansehen (PDF, 140 KB)</a>
+            </div>
+            <figure class="bericht" aria-labelledby="bericht-titel">
+              <figcaption id="bericht-titel">Auszug aus dem Beispielbericht</figcaption>
+              <dl class="zahlen">
+                <div><dt>Befunde hohe Priorität</dt><dd>10</dd></div>
+                <div><dt>Befunde mittlere Priorität</dt><dd>1</dd></div>
+                <div><dt>Elemente ohne sichtbaren Tastaturfokus</dt><dd>8</dd></div>
+              </dl>
+              <p class="befund-titel"><span>Hoch</span> Formularfelder ohne Beschriftung</p>
+              <dl class="befund-text">
+                <dt>Auswirkung</dt><dd>Im Checkout weiß ein Screenreader-Nutzer nicht, was in das Feld gehört.</dd>
+                <dt>Lösung</dt><dd>Jedem Feld ein <code>&lt;label for="…"&gt;</code> zuordnen; Platzhaltertext allein reicht nicht.</dd>
+                <dt>Fundstelle</dt><dd>Checkout: <code>input[type="email"]</code></dd>
+              </dl>
+            </figure>
+          </div>
         </section>
 
         <section class="blatt" id="pakete" aria-labelledby="pakete-titel">
           <div class="blatt-titel"><h2 id="pakete-titel">Pakete und Festpreise</h2><span class="blattnr">Blatt 4 von 5</span></div>
           <p class="bald-hinweis" data-bald>Bald verfügbar: Buchungen sind in Kürze möglich.</p>
-          <table class="stueckliste">
-            <thead><tr><th scope="col">Pos.</th><th scope="col">Paket</th><th scope="col">Umfang</th><th scope="col">Preis</th><th scope="col"><span class="vorlesen">Anfrage</span></th></tr></thead>
-            <tbody data-pakete>
-              <tr data-paket="Quick-Check">
-                <td class="pos">1</td>
-                <th scope="row" class="name">Quick-Check<small>Fertig in 5 Werktagen</small></th>
-                <td><ul><li>Scan von bis zu 6 Seiten des Kaufprozesses</li><li>Prüfung von Hand nach Checkliste</li><li>Bericht als PDF mit den 10 wichtigsten Befunden</li><li>30 Minuten Besprechung per Video</li></ul></td>
-                <td class="preis">390 €<small>einmalig</small></td>
-                <td><a class="knopf knopf-leer" href="#kontakt">Quick-Check anfragen</a></td>
+          <table class="stueckliste" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Pos.</th><th scope="col" role="columnheader">Paket</th><th scope="col" role="columnheader">Umfang</th><th scope="col" role="columnheader">Preis</th><th scope="col" role="columnheader"><span class="vorlesen">Anfrage</span></th></tr></thead>
+            <tbody role="rowgroup" data-pakete>
+              <tr role="row" data-paket="Quick-Check">
+                <td role="cell" class="pos">1</td>
+                <th scope="row" role="rowheader" class="name">Quick-Check<small>Fertig in 5 Werktagen</small></th>
+                <td role="cell"><ul><li>Scan von bis zu 6 Seiten des Kaufprozesses</li><li>Prüfung von Hand nach Checkliste</li><li>Bericht als PDF mit den 10 wichtigsten Befunden</li><li>30 Minuten Besprechung per Video</li></ul></td>
+                <td role="cell" class="preis">390 €<small>einmalig</small></td>
+                <td role="cell"><a class="knopf knopf-leer" href="#kontakt">Quick-Check anfragen</a></td>
               </tr>
-              <tr class="gewaehlt" data-paket="Fix-Paket">
-                <td class="pos">2</td>
-                <th scope="row" class="name">Fix-Paket<small>Empfohlen</small></th>
-                <td><ul><li>Alles aus dem Quick-Check, mit allen Befunden</li><li>Umsetzung der Lösungen im Theme oder Template</li><li>Alternativtexte für Produktbilder</li><li>Erneute Prüfung nach der Umsetzung</li><li>Erklärung zur Barrierefreiheit für Ihren Shop</li></ul></td>
-                <td class="preis">ab 1.500 €<small>Festpreis nach dem Quick-Check</small></td>
-                <td><a class="knopf" href="#kontakt">Fix-Paket anfragen</a></td>
+              <tr role="row" class="gewaehlt" data-paket="Fix-Paket">
+                <td role="cell" class="pos">2</td>
+                <th scope="row" role="rowheader" class="name">Fix-Paket<small>Empfohlen</small></th>
+                <td role="cell"><ul><li>Alles aus dem Quick-Check, mit allen Befunden</li><li>Umsetzung der Lösungen im Theme oder Template</li><li>Alternativtexte für Produktbilder</li><li>Erneute Prüfung nach der Umsetzung</li><li>Erklärung zur Barrierefreiheit für Ihren Shop</li></ul></td>
+                <td role="cell" class="preis">ab 1.500 €<small>Festpreis nach dem Quick-Check</small></td>
+                <td role="cell"><a class="knopf" href="#kontakt">Fix-Paket anfragen</a></td>
               </tr>
-              <tr data-paket="Monitoring">
-                <td class="pos">3</td>
-                <th scope="row" class="name">Monitoring<small>Monatlich kündbar</small></th>
-                <td><ul><li>Monatlicher Scan Ihrer wichtigsten Seiten</li><li>Kurzer Bericht mit neuen Befunden</li><li>Alternativtexte für neue Produkte</li></ul></td>
-                <td class="preis">ab 49 €<small>pro Monat</small></td>
-                <td><a class="knopf knopf-leer" href="#kontakt">Monitoring anfragen</a></td>
+              <tr role="row" data-paket="Monitoring">
+                <td role="cell" class="pos">3</td>
+                <th scope="row" role="rowheader" class="name">Monitoring<small>Monatlich kündbar</small></th>
+                <td role="cell"><ul><li>Monatlicher Scan Ihrer wichtigsten Seiten</li><li>Kurzer Bericht mit neuen Befunden</li><li>Alternativtexte für neue Produkte</li></ul></td>
+                <td role="cell" class="preis">ab 49 €<small>pro Monat</small></td>
+                <td role="cell"><a class="knopf knopf-leer" href="#kontakt">Monitoring anfragen</a></td>
               </tr>
             </tbody>
           </table>
@@ -228,27 +295,63 @@
 
         <section class="blatt" id="faq" aria-labelledby="faq-titel">
           <div class="blatt-titel"><h2 id="faq-titel">Häufige Fragen</h2><span class="blattnr">Blatt 5 von 5</span></div>
+          <div class="faq-raster">
           <div class="faq">
             <details><summary>Ist mein Shop vom BFSG betroffen?</summary><p>Betroffen sind Onlineshops, die an Verbraucher verkaufen. Ausgenommen sind Kleinstunternehmen, also Unternehmen mit weniger als 10 Beschäftigten und höchstens 2 Mio. € Jahresumsatz oder Jahresbilanzsumme. Reine B2B-Shops fallen in der Regel nicht darunter. Den Wortlaut finden Sie im <a href="https://www.gesetze-im-internet.de/bfsg/">Barrierefreiheitsstärkungsgesetz auf gesetze-im-internet.de</a>. Im Zweifel klärt eine Anwaltskanzlei verbindlich, ob Ihr Shop betroffen ist.</p></details>
+            <details><summary>Was droht, wenn mein Shop nicht barrierefrei ist?</summary><p>Die Marktüberwachung der Länder kann Mängel beanstanden. Wer eine Dienstleistung anbietet, die die Anforderungen nicht erfüllt, riskiert nach <a href="https://www.gesetze-im-internet.de/bfsg/__37.html">§ 37 BFSG</a> ein Bußgeld von bis zu 100.000 €. Dazu können Abmahnungen von Mitbewerbern und Verbänden kommen.</p></details>
+            <details><summary>Was gehört in die Erklärung zur Barrierefreiheit?</summary><p>Nach <a href="https://www.gesetze-im-internet.de/bfsg/anlage_3.html">Anlage 3 des BFSG</a> vor allem: eine Beschreibung Ihrer Dienstleistung, wie sie die Anforderungen an die Barrierefreiheit erfüllt, und die zuständige Marktüberwachungsbehörde. Die Angaben gehören in die AGB oder an eine andere gut sichtbare Stelle. Im Fix-Paket erstellen wir die Erklärung für Sie.</p></details>
             <details><summary>Was ist der kostenlose Erst-Befund?</summary><p>Sie schicken uns die Adresse Ihres Shops. Wir scannen die Startseite und eine Produktseite und nennen Ihnen per E-Mail drei konkrete Befunde mit kurzer Erklärung. Das ist unverbindlich und kostet nichts.</p></details>
             <details><summary>Reicht ein Barrierefreiheits-Plugin oder Overlay?</summary><p>In den meisten Fällen nicht. Solche Werkzeuge ändern die Darstellung, beheben aber selten die Ursachen im Code, etwa fehlende Beschriftungen von Formularfeldern oder Bedienelemente, die mit der Tastatur nicht erreichbar sind.</p></details>
             <details><summary>Welche Shopsysteme unterstützen Sie?</summary><p>Die Prüfung funktioniert mit jedem Shop, der im Browser läuft. Bei der Umsetzung arbeiten wir vor allem mit Shopify, Shopware und WooCommerce. Bei anderen Systemen liefern wir die Lösungen auch gern an Ihre Agentur.</p></details>
             <details><summary>Brauchen Sie Zugang zu meinem Shop?</summary><p>Für den Quick-Check nicht. Wir prüfen die öffentlich erreichbaren Seiten. Für die Umsetzung im Fix-Paket brauchen wir einen Zugang zum Theme oder arbeiten mit Ihrer Agentur zusammen.</p></details>
             <details><summary>Ist der Bericht eine Rechtsberatung?</summary><p>Nein. Wir liefern eine technische Prüfung nach den Kriterien der WCAG 2.1 in Stufe AA, auf die das BFSG über die harmonisierte Norm EN 301 549 verweist. Eine rechtliche Bewertung im Einzelfall kann nur eine Anwaltskanzlei geben.</p></details>
           </div>
+          <div class="faq-rand">
+            <h3>Ihre Frage fehlt?</h3>
+            <p>Schreiben Sie uns, auch wenn Sie noch nichts beauftragen möchten.</p>
+            <a class="knopf knopf-leer" href="#kontakt" data-anliegen="Allgemeine Frage">Frage stellen</a>
+          </div>
+          </div>
         </section>
 
         <section class="blatt" id="kontakt" aria-labelledby="kontakt-titel">
           <div class="abschluss">
             <div>
-              <h2 id="kontakt-titel">Kostenlosen Erst-Befund anfordern</h2>
-              <p>Schreiben Sie uns eine kurze E-Mail. So geht es:</p>
-              <ol><li>Adresse Ihres Shops nennen</li><li>Optional: Shopsystem und Ihre Fragen</li><li>Innerhalb von 2 Werktagen erhalten Sie drei konkrete Befunde von uns</li></ol>
+              <h2 id="kontakt-titel">Kostenlosen <span class="ganz">Erst-Befund</span> anfordern</h2>
+              <p>Nennen Sie uns die Adresse Ihres Shops. Wir sehen uns die Startseite und eine Produktseite an und schicken Ihnen innerhalb von 2 Werktagen drei konkrete Befunde.</p>
+              <p class="bald-hinweis" data-bald>Bald verfügbar: Schreiben Sie uns schon jetzt, wir melden uns zum Start.</p>
             </div>
             <div class="mailblock">
-              <p class="paket-wahl" data-paket-hinweis hidden></p>
+              <form data-anfrage novalidate hidden>
+                <div class="feld">
+                  <label for="shop">Adresse Ihres Shops</label>
+                  <input id="shop" name="shop" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" required aria-describedby="shop-fehler">
+                  <p class="fehler" id="shop-fehler" data-fehler hidden>Bitte geben Sie die Adresse Ihres Shops ein, zum Beispiel www.mein-shop.de.</p>
+                </div>
+                <div class="feld-paar">
+                  <div class="feld">
+                    <label for="anliegen">Anliegen</label>
+                    <select id="anliegen" name="anliegen"><option>Erst-Befund</option><option>Quick-Check</option><option>Fix-Paket</option><option>Monitoring</option><option>Allgemeine Frage</option></select>
+                  </div>
+                  <div class="feld">
+                    <label for="system">Shopsystem</label>
+                    <select id="system" name="system"><option>Weiß ich nicht</option><option>Shopify</option><option>Shopware</option><option>WooCommerce</option><option>Anderes System</option></select>
+                  </div>
+                </div>
+                <div class="feld">
+                  <label for="nachricht">Ihre Frage oder Anmerkung (freiwillig)</label>
+                  <textarea id="nachricht" name="nachricht" rows="3"></textarea>
+                </div>
+                <button class="knopf" type="submit">E-Mail vorbereiten</button>
+                <p class="form-hinweis">Ihr E-Mail-Programm öffnet sich mit dem fertigen Text. Gesendet wird erst, wenn Sie dort auf Senden klicken.</p>
+                <div class="kopie">
+                  <p>Es öffnet sich nichts? Kopieren Sie den Text und schicken Sie ihn an <a href="mailto:kontakt@bfsg-checkup.de">kontakt@bfsg-checkup.de</a>.</p>
+                  <button class="knopf knopf-leer" type="button" data-kopieren>Text kopieren</button>
+                </div>
+                <p class="meldung" role="status" data-meldung></p>
+              </form>
               <a class="knopf" data-kontakt-mail href="mailto:kontakt@bfsg-checkup.de?subject=Kostenloser%20Erst-Befund&amp;body=Adresse%20des%20Shops%3A%20%0AShopsystem%3A%20%0A">E-Mail an kontakt@bfsg-checkup.de</a>
-              <p>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+              <p class="datenschutz-hinweis">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
             </div>
           </div>
         </section>

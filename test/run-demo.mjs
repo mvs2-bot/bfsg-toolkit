@@ -1,15 +1,17 @@
 // Prüft Scanner und Bericht gegen feste Erwartungen:
-// 1. Demo-Shop mit absichtlichen Fehlern (erzeugt auch den Beispielbericht), 2. Sonderfälle, 3. die eigene Website (0 Befunde).
+// 1. Demo-Shop mit absichtlichen Fehlern (erzeugt auch den Beispielbericht), 2. Sonderfälle, 3. die eigene Website (0 Befunde), 4. Bedienung der Startseite.
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 import { REGELN } from '../src/regeln-de.mjs';
 import { CHECKLISTE } from '../src/checkliste.mjs';
 
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 
 function starte(port, antworte) {
   return new Promise((ok, fehler) => {
@@ -105,6 +107,52 @@ async function sonderfaelle() {
   assert.equal(banner.seite('Start').reflow.horizontalesScrollen, false, 'Zustimmung aus localStorage übernehmen');
 }
 
+// Startseite bedienen: Kurz-Check, Anfrageformular, Paketauswahl, Umschalter in Fig. 1. In jedem Zustand 0 Verstöße.
+async function bedienung() {
+  const browser = await chromium.launch();
+  try {
+    const kontext = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    const p = await kontext.newPage();
+    const meldungen = [];
+    p.on('console', (m) => { if (m.type() === 'error') meldungen.push(m.text()); });
+    p.on('pageerror', (e) => meldungen.push(String(e)));
+    await p.goto('http://127.0.0.1:8767/index.html');
+
+    const urteil = p.locator('[data-urteil]');
+    await p.getByLabel('Ja, auch').check();
+    assert.match(await urteil.innerText(), /Noch nicht eindeutig/);
+    await p.getByLabel('Weniger als 10').check();
+    await p.getByLabel('Ja, eins von beiden').check();
+    assert.match(await urteil.innerText(), /voraussichtlich ausgenommen/);
+    await p.getByLabel('Nein, nur an Firmen').check();
+    assert.match(await urteil.innerText(), /voraussichtlich nicht betroffen/);
+    await p.getByLabel('Ja, auch').check();
+    await p.getByLabel('10 oder mehr').check();
+    assert.match(await urteil.innerText(), /voraussichtlich unter das BFSG/);
+
+    await p.getByRole('button', { name: 'Behoben' }).click();
+    assert.match(await p.locator('#fig1-t').textContent(), /nach der Korrektur/);
+
+    await p.getByRole('link', { name: 'Monitoring anfragen' }).click();
+    assert.equal(await p.getByLabel('Anliegen').inputValue(), 'Monitoring');
+    await p.getByRole('button', { name: 'Text kopieren' }).click();
+    assert.equal(await p.locator('#shop-fehler').isVisible(), true);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'shop');
+    await p.waitForTimeout(600); // Übergänge abwarten, sonst misst axe Zwischenfarben
+    const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    assert.deepEqual(violations.map((v) => v.id), []);
+
+    await p.getByLabel('Adresse Ihres Shops').fill('www.mein-shop.de');
+    assert.equal(await p.locator('#shop-fehler').isVisible(), false);
+    await p.getByRole('button', { name: 'Text kopieren' }).click();
+    await p.getByText('Text kopiert.').waitFor();
+    assert.match(await p.evaluate(() => navigator.clipboard.readText()), /Betreff: Monitoring\s+Adresse des Shops: www\.mein-shop\.de/);
+    assert.deepEqual(meldungen, []);
+  } finally {
+    await browser.close();
+  }
+}
+
 async function eigeneWebsite() {
   const b = 'http://127.0.0.1:8767';
   const namen = ['index', 'impressum', 'datenschutz', 'barrierefreiheit', '404'];
@@ -154,7 +202,7 @@ const server = await Promise.all([
   starte(8767, dateien('website', kopfzeilen)),
 ]);
 try {
-  const [ordner] = await Promise.all([demoShop(), sonderfaelle(), eigeneWebsite()]);
+  const [ordner] = await Promise.all([demoShop(), sonderfaelle(), eigeneWebsite(), bedienung()]);
   console.log(`Alle Prüfungen bestanden. Beispielbericht: ${path.join(ordner, 'bericht.pdf')}`);
 } finally {
   for (const s of server) s.close();

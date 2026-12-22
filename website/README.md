@@ -7,11 +7,13 @@ Statische Landingpage ohne Build-Schritt, ohne Cookies, ohne Tracking und ohne e
 | `index.html` | Startseite: Problem, Ablauf, Pakete, FAQ, Kontakt |
 | `impressum.html`, `datenschutz.html` | Pflichtseiten, vor größeren Änderungen anwaltlich oder mit einem Generator gegenprüfen |
 | `style.css` | Design „Prüfzeichnung“ (siehe `DESIGN.md` im Hauptordner) |
-| `menue.js` | Burger-Menü auf schmalen Bildschirmen, Tageszähler seit Inkrafttreten des BFSG, Paketauswahl und Befund-Nummern in Fig. 1 (ohne Skript bleibt alles lesbar) |
+| `menue.js` | Burger-Menü, Tageszähler seit Inkrafttreten des BFSG, Kurz-Check „Gilt das BFSG für Ihren Shop?“, Anfrageformular (baut nur eine E-Mail, sendet nichts), Paketauswahl, Fig. 1 mit Umschalter „Mit Mängeln / Behoben“. Ohne Skript bleibt alles lesbar, statt des Formulars steht dort der E-Mail-Link |
+| `vorschau.png`, `apple-touch-icon.png` | Vorschaubild beim Teilen (1200 × 630) und App-Symbol, bei Änderungen an Fig. 1 oder `favicon.svg` neu erzeugen |
+| `robots.txt`, `sitemap.xml` | für Suchmaschinen; Impressum, Datenschutz und 404 stehen nicht in der Sitemap |
 | `schrift/` | Hedvig Letters Serif und Geist, selbst gehostet (SIL Open Font License, `OFL-hedvig-letters.txt`, `OFL-geist.txt`) |
 | `barrierefreiheit.html` | Erklärung zur Barrierefreiheit der eigenen Seite |
 | `404.html` | Fehlerseite für unbekannte Adressen (`not_found_handling` in `wrangler.jsonc`), Pfade immer mit `/` beginnen |
-| `beispielbericht.pdf` | Bericht zum Demo-Shop aus `test/` (keine echten Kundendaten). Ändert sich Demo-Shop oder Bericht: `npm test`, dann `ergebnisse/demo-shop-<datum>/bericht.pdf` hierher kopieren und die Größe im Link auf der Startseite anpassen |
+| `beispielbericht.pdf` | Bericht zum Demo-Shop aus `test/` (keine echten Kundendaten). Der Auszug auf der Startseite zeigt dieselben Zahlen und Texte. Ändert sich Demo-Shop oder Bericht: `npm test`, dann `ergebnisse/demo-shop-<datum>/bericht.pdf` hierher kopieren und die Größe im Link auf der Startseite anpassen |
 | `_headers` | Sicherheits-Kopfzeilen (HSTS, CSP, Einbettungsschutz). Die CSP erlaubt nur eigene Dateien: keine `style`-Attribute und keine Inline-Skripte verwenden |
 
 ## Lokal ansehen
