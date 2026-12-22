@@ -107,7 +107,7 @@ async function sonderfaelle() {
 
 async function eigeneWebsite() {
   const b = 'http://127.0.0.1:8767';
-  const namen = ['index', 'impressum', 'datenschutz', 'barrierefreiheit'];
+  const namen = ['index', 'impressum', 'datenschutz', 'barrierefreiheit', '404'];
   const { seite } = await pruefe('test-website', namen.map((n) => [n, `${b}/${n}.html`]));
   for (const n of namen) {
     const s = seite(n);
@@ -117,6 +117,12 @@ async function eigeneWebsite() {
     assert.equal(s.reflow.horizontalesScrollen, false, n);
     assert.deepEqual(s.reflow.abgeschnitten, [], n);
   }
+}
+
+// Die Fehlerseite erscheint auch unter /ordner/xyz, relative Pfade würden dort ins Leere zeigen.
+function fehlerseite() {
+  const pfade = [...fs.readFileSync('website/404.html', 'utf8').matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pfade.filter((p) => !/^(\/|#|mailto:)/.test(p)), [], '404.html: Pfade müssen mit / beginnen');
 }
 
 function texte() {
@@ -137,6 +143,7 @@ const kopfzeilen = Object.fromEntries([...block.matchAll(/^ {2}([\w-]+): (.+)$/g
 assert.ok(kopfzeilen['Content-Security-Policy']);
 
 texte();
+fehlerseite();
 const server = await Promise.all([
   starte(8765, dateien('test/demo-shop')),
   starte(8766, (req, res) => {

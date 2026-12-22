@@ -10,6 +10,7 @@ Statische Landingpage ohne Build-Schritt, ohne Cookies, ohne Tracking und ohne e
 | `menue.js` | Burger-Menü auf schmalen Bildschirmen, Tageszähler seit Inkrafttreten des BFSG, Paketauswahl und Befund-Nummern in Fig. 1 (ohne Skript bleibt alles lesbar) |
 | `schrift/` | Hedvig Letters Serif und Geist, selbst gehostet (SIL Open Font License, `OFL-hedvig-letters.txt`, `OFL-geist.txt`) |
 | `barrierefreiheit.html` | Erklärung zur Barrierefreiheit der eigenen Seite |
+| `404.html` | Fehlerseite für unbekannte Adressen (`not_found_handling` in `wrangler.jsonc`), Pfade immer mit `/` beginnen |
 | `beispielbericht.pdf` | Bericht zum Demo-Shop aus `test/` (keine echten Kundendaten). Ändert sich Demo-Shop oder Bericht: `npm test`, dann `ergebnisse/demo-shop-<datum>/bericht.pdf` hierher kopieren und die Größe im Link auf der Startseite anpassen |
 | `_headers` | Sicherheits-Kopfzeilen (HSTS, CSP, Einbettungsschutz). Die CSP erlaubt nur eigene Dateien: keine `style`-Attribute und keine Inline-Skripte verwenden |
 
@@ -21,7 +22,7 @@ python3 -m http.server 8790 -d website
 
 ## Eigene Seite prüfen
 
-`npm test` im Hauptordner scannt alle vier Seiten mit den Kopfzeilen aus `_headers` und verlangt 0 Befunde, sichtbaren Fokus und keinen abgeschnittenen Inhalt bei 320 px. Ein Push auf `main` geht automatisch live, deshalb immer vorher laufen lassen.
+`npm test` im Hauptordner scannt alle Seiten mit den Kopfzeilen aus `_headers` und verlangt 0 Befunde, sichtbaren Fokus und keinen abgeschnittenen Inhalt bei 320 px. Ein Push auf `main` geht automatisch live, deshalb immer vorher laufen lassen.
 
 Nach größeren Änderungen zusätzlich von Hand prüfen (Tastatur, 200 % Zoom) und „Letzte Prüfung“ in `barrierefreiheit.html` anpassen.
 

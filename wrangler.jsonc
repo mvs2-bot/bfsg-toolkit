@@ -3,7 +3,9 @@
   "name": "bfsg-checkup",
   "compatibility_date": "2026-09-01",
   "assets": {
-    "directory": "./website"
+    "directory": "./website",
+    // unbekannte Adressen zeigen website/404.html (Status 404)
+    "not_found_handling": "404-page"
   },
   // nötig für Vorschau-Builds von Branches (npx wrangler preview)
   "previews": {}
