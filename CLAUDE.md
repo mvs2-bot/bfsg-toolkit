@@ -7,26 +7,27 @@ Klasse **C** (Node/npm). Sprache in UI, Texten, Kommentaren, Commits: Deutsch. A
 ## Arbeitsweise
 - **Git: immer direkt auf `main`** (vorher `git pull --rebase`), keine Feature-Branches, keine Pull Requests, nie Force-Push.
 - Nicht das ganze Repo einlesen: per `grep -n` gezielt die betroffene Stelle öffnen.
-- Vor dem Push: `npm test` grün (scannt den Demo-Shop `test/demo-shop/` und erzeugt einen Beispielbericht), `node --check` für geänderte .mjs/.js.
+- Vor dem Push: `npm test` grün (feste Erwartungen für Demo-Shop, Sonderfälle und die eigene Website; erzeugt den Beispielbericht), `node --check` für geänderte .mjs/.js.
 - Abhängigkeiten fest versioniert (`package.json` + `package-lock.json`); neue nur mit Begründung.
 - Bei Änderung an Architektur oder Dateistruktur diese Datei im selben Commit anpassen (max. 150 Zeilen).
-- **Keine Secrets, keine Kundendaten:** keine Zugangsdaten, Shop-Konfigs (`kunden/`) oder Ergebnisse (`ergebnisse/`, gitignored) ins Repo.
+- **Keine Secrets, keine Kundendaten:** keine Zugangsdaten, Shop-Konfigs (`kunden/`) oder Ergebnisse (`ergebnisse/`; beide gitignored) ins Repo.
 
 ## Dateien
 | Pfad | Inhalt |
 | --- | --- |
 | `src/scan.mjs` | Scan je Konfig oder URL → `ergebnisse/<shop>-<datum>/` (scan.json, Screenshots) |
 | `src/report.mjs` | Bericht `bericht.html` + `bericht.pdf` aus einem Ergebnisordner |
-| `src/regeln-de.mjs` | deutsche Texte zu den axe-Regeln |
+| `src/regeln-de.mjs` | deutsche Texte zu allen axe-Regeln für WCAG 2.1 A/AA (Test meldet fehlende, z. B. nach einem axe-Update) |
 | `src/checkliste.mjs`, `CHECKLISTE.md` | manuelle Prüfpunkte (`ok`/`mangel`/`offen`/`na`) |
 | `vorlagen/` | `shop-konfig.json`, `manuell.json` |
-| `test/` | Demo-Shop mit absichtlichen Fehlern, `run-demo.mjs` |
+| `test/` | Demo-Shop mit absichtlichen Fehlern (Checkout = Beispielbefunde in Fig. 1 der Website, beides gleich halten), `run-demo.mjs` mit allen Erwartungen |
 | `website/` | Website (HTML/CSS, eigene Schriften in `schrift/`, `_headers`), Deploy über `wrangler.jsonc` |
 
 ## Einrichtung
-- Node ≥ 20, `npm install`, `npx playwright install chromium` (in der Cloud vorinstalliertes Chromium nutzen, keine zweite Playwright-Version).
+- Node ≥ 20, `npm install`, `npx playwright install chromium` (in der Cloud weglassen: Playwright ist auf die Version festgelegt, die zum vorinstallierten Chromium passt).
 
 ## Website
+- `_headers` setzt eine strenge CSP: keine Inline-Skripte, keine `style`-Attribute, nur eigene Dateien.
 - Statisch, ohne Framework, ohne Cookies/Tracking, keine externen Schriften oder Skripte; Deploy über Wrangler (Cloudflare), nicht GitHub Pages.
 - Muss selbst barrierefrei sein (WCAG 2.1 AA): kein seitliches Scrollen ab 320 px, Fokus sichtbar, Kontraste; vor dem Push Handy (390) und Desktop (1470) hell prüfen.
 - Bericht und Website sind technische Prüfung, keine Rechtsberatung (Hinweis beibehalten).

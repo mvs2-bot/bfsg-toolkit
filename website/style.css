@@ -186,7 +186,7 @@ h1 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); hyphens: manual; }
 .mailblock p { margin: .9rem 0 0; font-size: .95rem; color: var(--graphit); }
 
 .fuss { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--tusche); font: 500 1rem/1.4 var(--schmal); }
-.fuss ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+.fuss ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; }
 .fuss a { display: inline-block; padding: .4rem 0; }
 
 @media (max-width: 900px) {
@@ -239,7 +239,6 @@ h1 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); hyphens: manual; }
 .text ul { padding-left: 1.2rem; }
 .zeichnung, .schnitt figure { margin: 0; }
 .mailblock .paket-wahl { margin: 0 0 1rem; color: var(--tusche); font-size: 1rem; }
-.platzhalter { background: var(--karmin-hell); }
 
 /* Studio: Punktraster im Kopf, im Startblatt und im Fuß */
 .kopf, .blatt-start, .fuss { background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px); background-size: 24px 24px; }

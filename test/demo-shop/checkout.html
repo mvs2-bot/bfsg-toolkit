@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><title>Kasse – Demo-Shop</title><style>input:focus{outline:none}</style></head>
-<body><h1>Kasse</h1><form>
-<input type="text" placeholder="Vorname" autocomplete="vorname">
-<input type="text" placeholder="PLZ">
-<label for="mail">E-Mail</label><input id="mail" type="email" autocomplete="email">
-<iframe src="about:blank"></iframe>
-<button type="submit">Zahlungspflichtig bestellen</button></form></body></html>
+<html lang="de"><head><meta charset="utf-8"><title>Kasse – Demo-Shop</title>
+<style>input:focus{outline:none} .weiter{background:#fff;color:#bcbcbc;border:1px solid #bcbcbc;padding:10px 24px}</style></head>
+<body><h1>Kasse</h1>
+<!-- Die drei Barrieren aus Fig. 1 der Website: E-Mail ohne Beschriftung, „Weiter“ mit Kontrast 1,9 : 1, Produktbild ohne Alternativtext -->
+<form>
+<p><label for="vorname">Vorname</label> <input id="vorname" type="text" autocomplete="vorname"></p>
+<p><label for="nachname">Nachname</label> <input id="nachname" type="text" autocomplete="family-name"></p>
+<p>E-Mail <input type="email" autocomplete="email"></p>
+<p><label for="strasse">Straße und Hausnummer</label> <input id="strasse" type="text" autocomplete="street-address"></p>
+<p><img src="shirt.jpg" width="64" height="64"> Shirt Blau, 20 €</p>
+<iframe srcdoc="<!doctype html><html lang='de'><title>Zahlung</title><body><input aria-label='Kartennummer'><input aria-label='Prüfziffer'></body></html>" height="60"></iframe>
+<p><button class="weiter" type="submit">Weiter</button></p></form></body></html>

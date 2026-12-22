@@ -1,5 +1,6 @@
 node_modules/
 ergebnisse/
-test/demo-konfig.json
+test/*-konfig.json
 .hallmark/
 website/.hallmark/
+kunden/

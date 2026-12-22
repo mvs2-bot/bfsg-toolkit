@@ -5,12 +5,13 @@ Statische Landingpage ohne Build-Schritt, ohne Cookies, ohne Tracking und ohne e
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite: Problem, Ablauf, Pakete, FAQ, Kontakt |
-| `impressum.html`, `datenschutz.html` | Pflichtseiten, Platzhalter sind gelb markiert (`class="platzhalter"`) |
+| `impressum.html`, `datenschutz.html` | Pflichtseiten, vor größeren Änderungen anwaltlich oder mit einem Generator gegenprüfen |
 | `style.css` | Design „Prüfzeichnung“ (siehe `DESIGN.md` im Hauptordner) |
 | `menue.js` | Burger-Menü auf schmalen Bildschirmen, Tageszähler seit Inkrafttreten des BFSG, Paketauswahl und Befund-Nummern in Fig. 1 (ohne Skript bleibt alles lesbar) |
 | `schrift/` | Hedvig Letters Serif und Geist, selbst gehostet (SIL Open Font License, `OFL-hedvig-letters.txt`, `OFL-geist.txt`) |
 | `barrierefreiheit.html` | Erklärung zur Barrierefreiheit der eigenen Seite |
-| `beispielbericht.pdf` | Bericht zum Demo-Shop aus `test/` (keine echten Kundendaten) |
+| `beispielbericht.pdf` | Bericht zum Demo-Shop aus `test/` (keine echten Kundendaten). Ändert sich Demo-Shop oder Bericht: `npm test`, dann `ergebnisse/demo-shop-<datum>/bericht.pdf` hierher kopieren und die Größe im Link auf der Startseite anpassen |
+| `_headers` | Sicherheits-Kopfzeilen (HSTS, CSP, Einbettungsschutz). Die CSP erlaubt nur eigene Dateien: keine `style`-Attribute und keine Inline-Skripte verwenden |
 
 ## Lokal ansehen
 
@@ -20,12 +21,9 @@ python3 -m http.server 8790 -d website
 
 ## Eigene Seite prüfen
 
-Vor jeder Änderung live mit unserem eigenen Scanner prüfen, Ergebnis muss ohne Befunde sein:
+`npm test` im Hauptordner scannt alle vier Seiten mit den Kopfzeilen aus `_headers` und verlangt 0 Befunde, sichtbaren Fokus und keinen abgeschnittenen Inhalt bei 320 px. Ein Push auf `main` geht automatisch live, deshalb immer vorher laufen lassen.
 
-```bash
-node src/scan.mjs http://localhost:8790/index.html http://localhost:8790/impressum.html \
-  http://localhost:8790/datenschutz.html http://localhost:8790/barrierefreiheit.html
-```
+Nach größeren Änderungen zusätzlich von Hand prüfen (Tastatur, 200 % Zoom) und „Letzte Prüfung“ in `barrierefreiheit.html` anpassen.
 
 ## Live schalten (Cloudflare Workers, kostenlos)
 
@@ -38,8 +36,3 @@ Die Konfiguration steht in `wrangler.jsonc` im Hauptordner (liefert nur den Ordn
 4. E-Mail: Cloudflare Email Routing aktivieren und `kontakt@bfsg-checkup.de` an das eigene Postfach weiterleiten.
 
 Danach geht jede Änderung auf `main` automatisch live.
-
-## Vor dem Livegang
-
-- Platzhalter in Impressum und Datenschutz ausfüllen.
-- Datenschutzerklärung mit einem Generator (z. B. e-recht24) oder anwaltlich gegenprüfen.

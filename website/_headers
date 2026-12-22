@@ -1,3 +1,12 @@
-# Browser merken sich: diese Seite nur per HTTPS laden (1 Jahr)
+# HSTS: Browser merken sich, diese Seite nur per HTTPS zu laden (1 Jahr).
+# CSP: nur eigene Dateien, keine eingebetteten Skripte oder Stile, keine Einbettung in fremde Seiten.
 /*
   Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Der PDF-Betrachter mancher Browser braucht eigene Stile
+/beispielbericht.pdf
+  ! Content-Security-Policy
