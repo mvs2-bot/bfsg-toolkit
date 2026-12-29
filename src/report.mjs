@@ -22,6 +22,8 @@ const wcagAusTags = (tags) => tags.map((t) => /^wcag(\d)(\d)(\d+)$/.exec(t)).fil
 
 const STATUS = { ok: 'Erfüllt', mangel: 'Mangel', offen: 'Noch offen', na: 'Nicht zutreffend' };
 const ergebnisVon = (p) => manuell[p.id] ?? { status: 'offen' };
+// Mit "wcag" im Eintrag lässt sich ein Prüfpunkt auf die tatsächlich geprüften Kriterien eingrenzen (z. B. nur 1.4.10 statt 1.4.4 / 1.4.10).
+const wcagVon = (p) => ergebnisVon(p).wcag ?? p.wcag;
 // Tippfehler in manuell.json sofort melden, sonst fiele ein Mangel still aus dem Bericht.
 for (const [id, m] of Object.entries(manuell)) {
   if (!CHECKLISTE.some((p) => p.id === id)) throw new Error(`manuell.json: unbekannter Prüfpunkt "${id}"`);
@@ -73,7 +75,7 @@ for (const p of CHECKLISTE) {
   const prio = m.prio ?? 'Hoch';
   const gleich = regel && befunde.find((b) => b.regel === regel);
   if (gleich) Object.assign(gleich, { prio, vonHand: p, notiz: m.notiz });
-  else befunde.push({ regel: p.id, prio, text: { ...text, wcag: p.wcag }, anzahl: null, seiten: [p.bereich], beispiele: [], farben: [], vonHand: p, notiz: m.notiz });
+  else befunde.push({ regel: p.id, prio, text: { ...text, wcag: wcagVon(p) }, anzahl: null, seiten: [p.bereich], beispiele: [], farben: [], vonHand: p, notiz: m.notiz });
 }
 // Reihenfolge = Reihenfolge der Behebung: erst Priorität, dann was den Kauf ganz verhindert, dann was die meisten Seiten betrifft.
 const sperrt = (b) => (b.anzahl === null || ['klick-ohne-tastatur', 'tastaturfalle'].includes(b.regel) ? 0 : 1);
@@ -237,9 +239,9 @@ const teile = (wcag) => String(wcag ?? '').split(' / ');
 const automatisch = new Set(scan.seiten.flatMap((s) => s.wcagGeprueft ?? []));
 if (shopSeiten.some((s) => s.tastatur)) ['1.4.10', '2.1.2', '2.4.7'].forEach((k) => automatisch.add(k));
 function kriterium(nr) {
-  const treffer = befunde.filter((b) => teile(b.text.wcag).includes(nr) || (b.vonHand && teile(b.vonHand.wcag).includes(nr)));
+  const treffer = befunde.filter((b) => teile(b.text.wcag).includes(nr) || (b.vonHand && teile(wcagVon(b.vonHand)).includes(nr)));
   if (treffer.length) return { art: 'mangel', text: `Mangel, Nr. ${treffer.map((b) => `<a href="#b${b.nr}">${b.nr}</a>`).join(', ')}` };
-  const vonHand = CHECKLISTE.filter((p) => teile(p.wcag).includes(nr)).map((p) => ergebnisVon(p).status);
+  const vonHand = CHECKLISTE.filter((p) => teile(wcagVon(p)).includes(nr)).map((p) => ergebnisVon(p).status);
   if (vonHand.includes('offen') || unklar.some((b) => teile(b.text.wcag).includes(nr))) return { art: 'offen', text: 'Noch offen' };
   if (vonHand.includes('ok') || automatisch.has(nr)) return { art: 'ok', text: 'Kein Mangel gefunden' };
   if (vonHand.includes('na')) return { art: 'na', text: 'Nicht zutreffend' };
@@ -366,7 +368,7 @@ ${tabelle('Geprüfte Seiten', ['Seite', 'Adresse', 'Handy-Ansicht 320 px', 'Befu
     scan.seiten.map((s) => `<tr><td>${esc(s.name)}</td><td class="adresse">${esc(s.url)}</td><td>${s.fehler ? '–' : handyText(s)}</td><td class="zahl">${s.fehler ? `Nicht prüfbar: ${esc(s.fehler)}` : befunde.filter((b) => b.anzahl && b.seiten.includes(s.name)).length}</td></tr>`))}
 <div class="seitenbilder">${shopSeiten.map((s) => [s, bildAus(s.screenshot, `Bildschirmfoto: ${s.name}`)]).filter(([, bild]) => bild).map(([s, bild]) => `<figure>${bild}<figcaption>${esc(s.name)}, ${datum}</figcaption></figure>`).join('')}</div>
 <h3>So wurde geprüft</h3>
-<p class="absatz">Jede Seite wurde in Desktop- und Handy-Breite geladen und automatisch geprüft: Alternativtexte, Kontraste, Beschriftungen, Seitenstruktur, Bedienung mit der Tab-Taste und Umbruch bei 320 Pixel Breite. Der erste Aufruf mit Cookie-Banner wurde getrennt betrachtet. Die Checkliste in Kapitel ${kapitelNr('hand')} ergänzt, was nur ein Mensch beurteilen kann.</p>
+<p class="absatz">Jede Seite wurde in Desktop- und Handy-Breite geladen und automatisch geprüft: Alternativtexte, Kontraste, Beschriftungen, Seitenstruktur, Bedienung mit der Tab-Taste und Umbruch bei 320 Pixel Breite. ${scan.seiten.some((s) => s.nurAxe) ? 'Der erste Aufruf mit Cookie-Banner wurde getrennt betrachtet. ' : ''}Die Checkliste in Kapitel ${kapitelNr('hand')} ergänzt, was nur ein Mensch beurteilen kann.</p>
 <h3>Grenzen</h3>
 <p class="absatz">Der Bericht zeigt den Stand vom ${datum} auf den genannten Seiten. Automatische Tests erkennen erfahrungsgemäß nur einen Teil aller Barrieren. Dieser Bericht ist eine technische Prüfung nach WCAG 2.1 AA und keine Rechtsberatung. Ob und in welchem Umfang das Barrierefreiheitsstärkungsgesetz (BFSG) auf Ihr Unternehmen anwendbar ist, klären Sie bitte mit einer Rechtsberatung.</p>
 ${fehlerSeiten.length ? `<p class="absatz">Nicht prüfbar waren: ${esc(fehlerSeiten.map((s) => s.name).join(', '))}.</p>` : ''}

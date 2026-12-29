@@ -5,7 +5,7 @@
 export const REGELN = {
   'image-alt': {
     titel: 'Bilder ohne Alternativtext',
-    wirkung: 'Blinde Menschen erfahren mit dem Screenreader nicht, was ein Produktbild zeigt.',
+    wirkung: 'Blinde Menschen erfahren nicht, was das Bild zeigt. Bei Captchas, Bild-Links oder Bild-Knöpfen kommen sie gar nicht weiter.',
     fix: 'Jedem inhaltlichen Bild ein aussagekräftiges alt-Attribut geben; rein dekorative Bilder mit alt="" markieren.',
     wcag: '1.1.1',
     wer: 'Redaktion',
@@ -43,13 +43,13 @@ export const REGELN = {
   },
   'button-name': {
     titel: 'Schaltflächen ohne erkennbaren Namen',
-    wirkung: 'Screenreader können die Funktion nicht nennen, z. B. bei „In den Warenkorb“ als reines Icon.',
+    wirkung: 'Screenreader können die Funktion nicht nennen, z. B. bei Pfeilen im Karussell oder „In den Warenkorb“ als reines Icon.',
     fix: 'Sichtbaren Text oder aria-label ergänzen.',
     wcag: '4.1.2',
   },
   label: {
     titel: 'Formularfelder ohne Beschriftung',
-    wirkung: 'Im Checkout weiß ein Screenreader-Nutzer nicht, was in das Feld gehört.',
+    wirkung: 'Screenreader-Nutzer erfahren nicht, was in das Feld gehört, z. B. Menge, Suchbegriff oder Adresse.',
     fix: 'Jedem Feld ein <label for="…"> zuordnen; Platzhaltertext allein reicht nicht.',
     wcag: '1.3.1 / 4.1.2',
   },

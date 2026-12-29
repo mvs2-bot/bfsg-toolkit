@@ -1,6 +1,6 @@
 # Manuelle Prüf-Checkliste (WCAG 2.1 AA)
 
-Ergebnis je Punkt in `ergebnisse/<ordner>/manuell.json` eintragen: `ok`, `mangel`, `offen` oder `na`, bei Mängeln eine kurze Notiz. Ein Mangel zählt als hohe Priorität, außer mit `"prio": "Mittel"`.
+Ergebnis je Punkt in `ergebnisse/<ordner>/manuell.json` eintragen: `ok`, `mangel`, `offen` oder `na`, bei Mängeln eine kurze Notiz. Ein Mangel zählt als hohe Priorität, außer mit `"prio": "Mittel"`. Mit `"wcag"` (z. B. `"1.4.10"`) zählt ein Punkt nur für die Kriterien, die wirklich geprüft wurden.
 
 Werkzeuge: Tastatur, NVDA (Windows, kostenlos) oder VoiceOver (Mac), Browser-Zoom.
 

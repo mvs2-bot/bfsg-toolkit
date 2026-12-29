@@ -17,7 +17,7 @@ npx playwright install chromium
 2. **Scannen:** `node src/scan.mjs kunden/<shop>.json`
    Ergebnis landet in `ergebnisse/<shop>-<datum>/` (scan.json, Bildschirmfotos und je Befund ein Beweisbild mit rot umrandeter Fundstelle).
    Für einen Schnelltest ohne Konfig: `node src/scan.mjs https://www.shop.de/`
-3. **Manuell prüfen:** `vorlagen/manuell.json` in den Ergebnisordner kopieren und die Punkte aus [CHECKLISTE.md](CHECKLISTE.md) abarbeiten (`ok`, `mangel`, `offen`, `na`). Ein Mangel zählt in der Ampel des Berichts als hohe Priorität; mit `"prio": "Mittel"` lässt er sich herabstufen. Hat der Scan denselben Mangel gefunden, fasst der Bericht beides zusammen und die Einstufung von Hand gilt.
+3. **Manuell prüfen:** `vorlagen/manuell.json` in den Ergebnisordner kopieren und die Punkte aus [CHECKLISTE.md](CHECKLISTE.md) abarbeiten (`ok`, `mangel`, `offen`, `na`). Ein Mangel zählt in der Ampel des Berichts als hohe Priorität; mit `"prio": "Mittel"` lässt er sich herabstufen, mit `"wcag": "1.4.10"` auf die tatsächlich geprüften Kriterien eingrenzen. Hat der Scan denselben Mangel gefunden, fasst der Bericht beides zusammen und die Einstufung von Hand gilt.
 4. **Bericht erzeugen:** `node src/report.mjs ergebnisse/<shop>-<datum>`
    Erzeugt `bericht.html` und `bericht.pdf` für den Kunden: Zusammenfassung mit Inhaltsverzeichnis, Maßnahmenplan, Einzelbefunde, Prüfung von Hand, Ergebnis je WCAG-Kriterium, Prüfumfang und Verfahren.
 
