@@ -34,7 +34,7 @@ Text ist weiß oder `#111`, nie farbig (Ausnahme: Fehlermeldung und Stempel in R
 
 ## Bericht (`src/bericht/`)
 
-Das Deckblatt ist die Ampel: dunkler Laden bei schweren Barrieren oder unvollständiger Prüfung, halb repariert bei kleineren Hürden, bunt ohne Befund. Danach weiße Blätter, schwarze Schrift, kräftige Linien. Priorität steht immer als Wort im farbigen Feld. Der Bericht ist selbst barrierefrei (PDF mit Struktur und Sprache, Test prüft es).
+Das Deckblatt ist die Ampel: dunkler Laden bei schweren Barrieren oder unvollständiger Prüfung, halb repariert bei kleineren Hürden, bunt ohne Befund. Danach weiße Blätter, schwarze Schrift, kräftige Linien. Kopfzeile auf jedem Blatt (Logo links, Kapitel rechts, feine graue Linie), Fußzeile mit Kunde, Datum und Seitenzahl. Jedes Kapitel beginnt auf einem neuen Blatt. Beweisbilder stehen links unter dem Befund, die Fundstelle ist rot umrandet. Priorität steht immer als Wort im farbigen Feld. Der Bericht ist selbst barrierefrei (PDF mit Struktur und Sprache, Test prüft es).
 
 ## Wiederkehrende Teile
 

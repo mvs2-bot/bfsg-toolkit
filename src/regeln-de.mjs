@@ -1,11 +1,14 @@
 // Deutsche Erklärungen zu allen axe-Regeln für WCAG 2.1 A und AA (npm test meldet fehlende).
 // titel = verständlicher Befund, wirkung = wen es betrifft, fix = was zu tun ist, wcag = Erfolgskriterium
+// prio = eigene Einstufung, wo die von axe (critical/serious = Hoch) für einen Kauf zu streng ist: Der Fehler stört, sperrt aber niemanden aus.
+// wer = wer ihn behebt, wenn es nicht die Entwicklung ist
 export const REGELN = {
   'image-alt': {
     titel: 'Bilder ohne Alternativtext',
     wirkung: 'Blinde Menschen erfahren mit dem Screenreader nicht, was ein Produktbild zeigt.',
     fix: 'Jedem inhaltlichen Bild ein aussagekräftiges alt-Attribut geben; rein dekorative Bilder mit alt="" markieren.',
     wcag: '1.1.1',
+    wer: 'Redaktion',
   },
   'input-image-alt': {
     titel: 'Bild-Schaltflächen ohne Alternativtext',
@@ -30,6 +33,7 @@ export const REGELN = {
     wirkung: 'Menschen mit Sehschwäche und alle bei Sonnenlicht können Texte schlecht lesen.',
     fix: 'Kontrast auf mindestens 4,5:1 (große Schrift 3:1) anheben, meist durch dunklere Textfarbe.',
     wcag: '1.4.3',
+    wer: 'Design',
   },
   'link-name': {
     titel: 'Links ohne erkennbaren Namen',
@@ -60,6 +64,7 @@ export const REGELN = {
     wirkung: 'Browser können Adressdaten im Checkout nicht automatisch ausfüllen; das erschwert die Eingabe für viele.',
     fix: 'Gültige Werte wie autocomplete="given-name", "postal-code", "email" verwenden.',
     wcag: '1.3.5',
+    prio: 'Mittel',
   },
   'html-has-lang': {
     titel: 'Sprache der Seite nicht angegeben',
@@ -84,24 +89,28 @@ export const REGELN = {
     wirkung: 'Screenreader können Anzahl und Zusammenhang der Einträge nicht ansagen.',
     fix: '<ul>/<ol> dürfen direkt nur <li> enthalten.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   listitem: {
     titel: 'Listeneinträge außerhalb einer Liste',
     wirkung: 'Menüstrukturen werden falsch vorgelesen.',
     fix: '<li> immer in <ul> oder <ol> einbetten.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'aria-allowed-attr': {
     titel: 'Unzulässige ARIA-Attribute',
     wirkung: 'Hilfstechnologien erhalten widersprüchliche Informationen.',
     fix: 'Nur die für die jeweilige Rolle erlaubten ARIA-Attribute verwenden.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'aria-prohibited-attr': {
     titel: 'Unzulässige ARIA-Beschriftungen',
     wirkung: 'Beschriftungen wie aria-label an Elementen ohne passende Rolle werden von Screenreadern ignoriert oder uneinheitlich vorgelesen.',
     fix: 'aria-label nur an Bedienelementen oder Elementen mit passender Rolle verwenden, sonst sichtbaren Text nutzen.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'aria-required-attr': {
     titel: 'Pflicht-ARIA-Attribute fehlen',
@@ -150,6 +159,7 @@ export const REGELN = {
     wirkung: 'Farbenblinde Menschen erkennen Links im Fließtext nicht.',
     fix: 'Links zusätzlich unterstreichen.',
     wcag: '1.4.1',
+    wer: 'Design',
   },
   'area-alt': {
     titel: 'Bereiche in Bildkarten ohne Alternativtext',
@@ -180,6 +190,7 @@ export const REGELN = {
     wirkung: 'Neuere Hilfstechnologien erkennen das Element unter Umständen nicht mehr.',
     fix: 'Die veraltete Rolle durch eine aktuelle ersetzen oder entfernen.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'aria-hidden-body': {
     titel: 'Ganze Seite für Screenreader ausgeblendet',
@@ -198,24 +209,28 @@ export const REGELN = {
     wirkung: 'Screenreader nennen einen Wert, aber nicht, wofür er steht.',
     fix: 'aria-label oder aria-labelledby ergänzen.',
     wcag: '1.1.1',
+    prio: 'Mittel',
   },
   'aria-progressbar-name': {
     titel: 'Fortschrittsanzeigen ohne Beschriftung',
     wirkung: 'Es bleibt unklar, welcher Vorgang gerade läuft.',
     fix: 'aria-label ergänzen, z. B. aria-label="Bestellung wird geladen".',
     wcag: '1.1.1',
+    prio: 'Mittel',
   },
   'aria-required-children': {
     titel: 'ARIA-Struktur unvollständig: Kindelemente fehlen',
     wirkung: 'Menüs, Listen oder Reiter werden falsch oder gar nicht angesagt.',
     fix: 'Die für die Rolle nötigen Kindelemente ergänzen, z. B. role="tab" in role="tablist".',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'aria-required-parent': {
     titel: 'ARIA-Struktur unvollständig: übergeordnetes Element fehlt',
     wirkung: 'Einträge werden ohne ihren Zusammenhang vorgelesen.',
     fix: 'Das Element in die passende übergeordnete Rolle setzen, z. B. role="option" in role="listbox".',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'aria-roledescription': {
     titel: 'Rollenbeschreibung an einem Element ohne Rolle',
@@ -246,12 +261,14 @@ export const REGELN = {
     wirkung: 'Der Hinweis bleibt für Screenreader leer.',
     fix: 'Dem Element mit role="tooltip" Text geben.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'aria-valid-attr': {
     titel: 'Unbekannte ARIA-Attribute',
     wirkung: 'Ein Tippfehler im Attribut macht die Angabe wirkungslos.',
     fix: 'Schreibweise der ARIA-Attribute korrigieren.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'aria-valid-attr-value': {
     titel: 'Ungültige Werte in ARIA-Attributen',
@@ -264,6 +281,7 @@ export const REGELN = {
     wirkung: 'Gehörlose Menschen erhalten den Inhalt nicht.',
     fix: 'Eine Textfassung bereitstellen oder verlinken.',
     wcag: '1.2.1',
+    wer: 'Redaktion',
   },
   'avoid-inline-spacing': {
     titel: 'Textabstände fest vorgegeben',
@@ -294,12 +312,14 @@ export const REGELN = {
     wirkung: 'Zusammengehörige Begriffe und Werte, z. B. technische Daten, werden falsch vorgelesen.',
     fix: 'In <dl> nur <dt>- und <dd>-Gruppen in richtiger Reihenfolge verwenden.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   dlitem: {
     titel: 'Einträge außerhalb einer Definitionsliste',
     wirkung: 'Der Zusammenhang von Begriff und Wert geht verloren.',
     fix: '<dt> und <dd> immer in <dl> einbetten.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'form-field-multiple-labels': {
     titel: 'Formularfelder mit mehreren Beschriftungen',
@@ -318,6 +338,7 @@ export const REGELN = {
     wirkung: 'Screenreader-Nutzer können die Rahmen nicht unterscheiden.',
     fix: 'Jedem <iframe> einen eigenen, passenden Titel geben.',
     wcag: '4.1.2',
+    prio: 'Mittel',
   },
   'html-xml-lang-mismatch': {
     titel: 'Widersprüchliche Sprachangaben',
@@ -336,6 +357,7 @@ export const REGELN = {
     wirkung: 'Wer per Sprache steuert, kann das Element nicht mit seinem sichtbaren Text ansprechen.',
     fix: 'Den sichtbaren Text in das aria-label übernehmen oder das aria-label entfernen.',
     wcag: '2.5.3',
+    prio: 'Mittel',
   },
   marquee: {
     titel: 'Laufschrift',
@@ -396,12 +418,14 @@ export const REGELN = {
     wirkung: 'Werte werden der falschen Spalte oder Zeile zugeordnet.',
     fix: 'headers-Attribute nur auf <th>-Zellen derselben Tabelle verweisen lassen.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'th-has-data-cells': {
     titel: 'Kopfzellen ohne zugehörige Daten',
     wirkung: 'Screenreader sagen Überschriften ohne Inhalt an.',
     fix: 'Tabellenaufbau prüfen, scope richtig setzen und leere Kopfzellen entfernen.',
     wcag: '1.3.1',
+    prio: 'Mittel',
   },
   'valid-lang': {
     titel: 'Ungültige Sprachangabe im Text',
@@ -414,7 +438,57 @@ export const REGELN = {
     wirkung: 'Gehörlose Menschen erhalten den gesprochenen Inhalt nicht.',
     fix: 'Untertitel ergänzen (<track kind="captions">).',
     wcag: '1.2.2',
+    wer: 'Redaktion',
   },
+
+  // Eigene Prüfungen aus scan.mjs
+  'fokus-sichtbar': {
+    titel: 'Tastaturfokus nicht sichtbar',
+    wirkung: 'Wer ohne Maus einkauft, sieht nicht, welcher Link oder Knopf gerade ausgewählt ist.',
+    fix: 'Den Fokusrahmen nicht per outline: none abschalten, sondern gut sichtbar gestalten, z. B. :focus-visible { outline: 3px solid; outline-offset: 2px }.',
+    wcag: '2.4.7',
+  },
+  reflow: {
+    titel: 'Handy-Ansicht passt nicht in die Breite',
+    wirkung: 'Auf kleinen Handys und bei starkem Zoom muss man seitlich schieben oder Inhalte fehlen ganz.',
+    fix: 'Feste Breiten durch max-width: 100% ersetzen und Reihen bei 320 px umbrechen lassen.',
+    wcag: '1.4.10',
+    prio: 'Mittel',
+  },
+  'klick-ohne-tastatur': {
+    titel: 'Klickflächen, die nur mit der Maus gehen',
+    wirkung: 'Wer mit Tastatur, Screenreader oder Schaltersteuerung einkauft, erreicht diese Funktion nicht.',
+    fix: 'Ein echtes <button> oder <a href> verwenden statt eines <div> oder <span> mit Klick-Funktion.',
+    wcag: '2.1.1',
+  },
+  tastaturfalle: {
+    titel: 'Tastatur bleibt hängen',
+    wirkung: 'Wer ohne Maus einkauft, kommt mit der Tab-Taste nicht weiter und muss die Seite verlassen.',
+    fix: 'Tab und Shift+Tab nicht abfangen; Dialoge zusätzlich mit Esc schließen lassen.',
+    wcag: '2.1.2',
+  },
+  'englische-namen': {
+    titel: 'Englische Vorlesetexte auf deutscher Seite',
+    wirkung: 'Screenreader lesen Knöpfe und Bilder auf Englisch vor, mit deutscher Aussprache. Das ist kaum zu verstehen.',
+    fix: 'aria-label, alt und Sprunglinks aus der Shop-Vorlage übersetzen, z. B. „In den Warenkorb“ statt „add to cart“.',
+    wcag: '3.1.2',
+  },
+  'alt-ohne-aussage': {
+    titel: 'Alternativtexte ohne Aussage',
+    wirkung: 'Screenreader lesen einen Dateinamen oder nur „Bild“ vor; was zu sehen ist, bleibt offen.',
+    fix: 'Beschreiben, was das Bild zeigt; rein dekorative Bilder mit alt="" markieren.',
+    wcag: '1.1.1',
+    wer: 'Redaktion',
+  },
+
+  // Empfehlungen: gute Praxis ohne eigenes WCAG-Kriterium
+  'heading-order': { titel: 'Überschriften überspringen Ebenen', fix: 'Ebenen der Reihe nach verwenden, z. B. h2 nach h1.', wcag: '' },
+  'page-has-heading-one': { titel: 'Seite ohne Hauptüberschrift', fix: 'Genau eine h1 mit dem Thema der Seite setzen.', wcag: '' },
+  'landmark-one-main': { titel: 'Hauptbereich nicht ausgezeichnet', fix: 'Den Inhalt in ein <main> setzen, dann springen Screenreader direkt dorthin.', wcag: '' },
+  'empty-heading': { titel: 'Leere Überschriften', fix: 'Überschriften ohne Text entfernen oder füllen.', wcag: '' },
+  'image-redundant-alt': { titel: 'Alternativtext wiederholt den Linktext', fix: 'Das Bild mit alt="" markieren, sonst hört man den Text doppelt.', wcag: '' },
+  tabindex: { titel: 'Eigene Tab-Reihenfolge erzwungen', fix: 'tabindex größer als 0 entfernen und die Reihenfolge im HTML festlegen.', wcag: '' },
+  'skip-link': { titel: 'Sprunglink ohne Ziel', fix: 'Das Sprungziel (id) auf der Seite anlegen.', wcag: '' },
 };
 
 export const PRIORITAET = {

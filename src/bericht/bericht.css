@@ -1,5 +1,12 @@
 /* Kundenbericht: Deckblatt mit dem Laden, danach weiße Blätter. Farben und Schriften wie website/style.css. */
-@page { size: A4; margin: 20mm 18mm 24mm; }
+@page {
+  size: A4;
+  margin: 31mm 18mm 23mm;
+  @top-left { width: 45%; vertical-align: bottom; padding-bottom: 2.5mm; margin-bottom: 9mm; border-bottom: .25mm solid #c3cbce; }
+  @top-right { width: 55%; vertical-align: bottom; padding-bottom: 2.5mm; margin-bottom: 9mm; border-bottom: .25mm solid #c3cbce; }
+  @bottom-left { width: 82%; vertical-align: top; padding-top: 2.5mm; margin-top: 6mm; border-top: .25mm solid #c3cbce; }
+  @bottom-right { width: 18%; vertical-align: top; padding-top: 2.5mm; margin-top: 6mm; border-top: .25mm solid #c3cbce; }
+}
 @page :first { margin: 0; }
 
 :root { --tanne: #0b5a43; --rot: #cf2c15; --gelb: #ffc814; --grau: #eef1f2; --linie: #c3cbce; }
@@ -9,8 +16,8 @@ body { margin: 0; background: #fff; color: #111; font: 400 10.5pt/1.5 Atkinson, 
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 h2, h3 { font-family: Anybody, "Arial Black", sans-serif; font-weight: 900; line-height: 1.1; text-wrap: balance; break-after: avoid; }
 h2 { font-size: 20pt; margin: 12mm 0 4.5mm; }
-h3 { font-size: 13pt; }
-.inhalt > h2:first-child { margin-top: 0; }
+h3 { font-size: 13pt; margin: 8mm 0 3mm; }
+.kapitel > h2 { margin-top: 0; }
 a { color: inherit; }
 code { font: inherit; font-weight: 700; background: var(--grau); padding: 0 1.5mm; overflow-wrap: anywhere; }
 
@@ -32,6 +39,16 @@ code { font: inherit; font-weight: 700; background: var(--grau); padding: 0 1.5m
 .eckdaten { display: grid; grid-template-columns: auto 1fr; gap: 1mm 6mm; margin-top: 6mm; }
 .eckdaten dt { font-weight: 700; }
 
+/* Zusammenfassung */
+.zuerst { margin: 0; padding-left: 7mm; }
+.zuerst li { padding-left: 1mm; margin-top: 2mm; break-inside: avoid; }
+.zuerst li::marker, .zuerst a { font-weight: 700; }
+.verzeichnis { list-style: none; padding: 0; }
+.verzeichnis li { display: flex; justify-content: space-between; border-bottom: .25mm solid var(--linie); padding: 1.3mm 0; }
+.verzeichnis a, .zuerst a, td a { text-decoration-thickness: .2mm; text-underline-offset: .6mm; }
+.blatt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stufen { display: grid; grid-template-columns: auto 1fr; gap: 1.5mm 4mm; margin-bottom: 6mm; font-size: 9.5pt; break-inside: avoid; }
+
 /* Tabellen */
 table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.4; }
 thead { display: table-header-group; }
@@ -48,14 +65,37 @@ th:last-child, td:last-child { padding-right: 0; }
 .prio.mittel { background: var(--gelb); border-color: var(--gelb); }
 
 /* Befund: links was und wo, rechts Auswirkung und Lösung */
-.befund { display: grid; grid-template-columns: 58mm 1fr; gap: 0 7mm; padding: 4mm 0 5mm; border-top: 1mm solid; break-inside: avoid; }
+.befund { display: grid; grid-template-columns: 68mm minmax(0, 1fr); gap: 0 7mm; padding: 4mm 0 6mm; border-top: 1mm solid; break-inside: avoid; }
 .befund h3 { margin: 2.5mm 0 2mm; font-size: 12.5pt; }
 .befund dt { font-weight: 700; }
 .befund dd + dt { margin-top: 2mm; }
 .befund li { margin-top: 1mm; }
 .befund ul { list-style: none; padding: 0; }
+.befund table { font-size: 9pt; margin-top: 1mm; }
+.beweis { margin: 3mm 0 0; }
+.beweis img { display: block; max-width: 100%; border: .25mm solid var(--linie); }
+.beweis.hoch img { height: 62mm; }
+figcaption { margin-top: 1mm; font-size: 8.5pt; }
+.chip { display: inline-block; width: 3.2mm; height: 3.2mm; margin-right: 1.2mm; vertical-align: -.4mm; border: .2mm solid #111; }
+.tipp { margin-top: 1.5mm; }
+pre { margin: 1mm 0 0; padding: 2mm; background: var(--grau); font: 400 8.5pt/1.4 ui-monospace, "DejaVu Sans Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .klein { font-size: 9.5pt; }
+
+/* Ergebnis je Kriterium: vier Prinzipien auf einem Blatt */
+.prinzipien { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; align-items: start; }
+.kriterien { font-size: 8pt; line-height: 1.25; margin-bottom: 5mm; }
+.kriterien caption { text-align: left; font-weight: 700; font-size: 10.5pt; padding-bottom: 1.5mm; }
+.kriterien th { border-bottom-width: .5mm; }
+.kriterien td { padding: .9mm 1mm .9mm 0; }
+.kriterien td:last-child { width: 32mm; }
+.kriterien .mangel td:last-child { font-weight: 700; }
+
+.adresse { overflow-wrap: anywhere; }
+.seitenbilder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+.seitenbilder figure { margin: 0; break-inside: avoid; }
+.seitenbilder img { display: block; width: 100%; border: .25mm solid var(--linie); }
 .absatz { margin-bottom: 4mm; max-width: 68ch; }
+.absatz:has(+ .rolle), .absatz:has(+ .zahlen) { break-after: avoid; }
 .rolle + .absatz { margin-top: 4mm; }
 
 /* Am Bildschirm: Blätter untereinander, auf dem Handy eine Spalte */
@@ -69,8 +109,10 @@ th:last-child, td:last-child { padding-right: 0; }
   .satz { font-size: clamp(2.2rem, 7vw, 4.2rem); }
   .inhalt { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
   h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .kapitel + .kapitel { margin-top: 72px; }
+  .blatt { display: none; }
   h3 { font-size: 1.25rem; }
-  table, .prio, .klein { font-size: 1rem; }
+  table, .befund table, .kriterien, .prio, .klein, .stufen, figcaption, pre { font-size: 1rem; }
   .rolle { overflow-x: auto; }
   :focus-visible { outline: 3px solid #111; outline-offset: 4px; }
 }
@@ -85,5 +127,6 @@ th:last-child, td:last-child { padding-right: 0; }
   .zahlen { grid-template-columns: 1fr; gap: 10px; }
   .zahlen div { flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 14px; }
   .zahlen dd { min-width: 1.4em; margin: 0; }
-  .befund { grid-template-columns: 1fr; gap: 12px; }
+  .befund, .prinzipien { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .seitenbilder { grid-template-columns: 1fr; }
 }

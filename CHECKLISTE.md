@@ -21,4 +21,10 @@ Werkzeuge: Tastatur, NVDA (Windows, kostenlos) oder VoiceOver (Mac), Browser-Zoo
 | M13 | Checkout | Keine Zeitbegrenzung ohne Warnung oder Verlängerung (z. B. Sitzungsablauf). | Checkout 15 Minuten offen lassen und weitermachen. | 2.2.1 |
 | M14 | Zahlung | Zahlungsarten und eingebettete Zahlungsformulare (PayPal, Kreditkarte) sind per Tastatur bedienbar und beschriftet. | Bis zur Zahlungsauswahl tabben; Kreditkartenfelder ausfüllen (ohne abzuschließen). | 4.1.2 |
 | M15 | Rechtliches | Eine Barrierefreiheitserklärung (Informationen zur Dienstleistung) ist leicht auffindbar, z. B. im Footer. | Footer und Impressum durchsuchen. | BFSG Anlage 3 |
-| M16 | Gesamter Shop | Videos haben Untertitel, Autoplay-Medien lassen sich stoppen. | Produkt- und Startseitenvideos prüfen. | 1.2.2 |
+| M16 | Gesamter Shop | Videos haben Untertitel, Autoplay-Medien und Karussells lassen sich stoppen. | Produkt- und Startseitenvideos prüfen; auf automatisch laufende Karussells achten. | 1.2.2 / 2.2.2 |
+| M17 | Gesamter Shop | Die Tab-Reihenfolge folgt dem sichtbaren Aufbau; nach dem Öffnen eines Dialogs steht der Fokus darin. | Durchtabben und mit den Augen mitgehen; Warenkorb-Flyout öffnen und schließen. | 2.4.3 |
+| M18 | Gesamter Shop | Aufklappmenüs und Hinweise öffnen auch per Tastatur und lassen sich mit Esc schließen. | Hauptmenü mit Maus und mit Tab öffnen, dann Esc drücken. | 1.4.13 |
+| M19 | Gesamter Shop | Feldrahmen, Symbole und Auswahlzustände haben mindestens 3:1 Kontrast zur Umgebung. | Rahmen von Eingabefeldern, Warenkorb-Symbol und gewählte Größe mit einem Farbmesser prüfen. | 1.4.11 |
+| M20 | Gesamter Shop | Überschriften und Beschriftungen sagen, worum es geht. | Überschriftenliste im Screenreader öffnen (NVDA: Einfügen+F7) und ohne Seite lesen. | 2.4.6 |
+| M21 | Checkout | Beim Ansteuern oder Ausfüllen eines Feldes lädt nichts unerwartet neu und es wird nichts abgeschickt. | Land, Versandart und Menge per Tastatur ändern. | 3.2.1 / 3.2.2 |
+| M22 | Checkout | Vor dem kostenpflichtigen Bestellen lassen sich alle Angaben prüfen und ändern. | Bis zur Bestellübersicht gehen (ohne zu bestellen) und eine Angabe korrigieren. | 3.3.4 |

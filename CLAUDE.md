@@ -15,12 +15,13 @@ Klasse **C** (Node/npm). Sprache in UI, Texten, Kommentaren, Commits: Deutsch. A
 ## Dateien
 | Pfad | Inhalt |
 | --- | --- |
-| `src/scan.mjs` | Scan je Konfig oder URL → `ergebnisse/<shop>-<datum>/` (scan.json, Screenshots) |
+| `src/scan.mjs` | Scan je Konfig oder URL → `ergebnisse/<shop>-<datum>/` (scan.json, Screenshots, Beweisbilder) |
 | `src/report.mjs`, `src/bericht/` | Bericht `bericht.html` + `bericht.pdf` aus einem Ergebnisordner; Stil, Schriften und die drei Deckblätter |
 | `src/regeln-de.mjs` | deutsche Texte zu allen axe-Regeln für WCAG 2.1 A/AA (Test meldet fehlende, z. B. nach einem axe-Update) |
-| `src/checkliste.mjs`, `CHECKLISTE.md` | manuelle Prüfpunkte (`ok`/`mangel`/`offen`/`na`) |
+| `src/checkliste.mjs`, `CHECKLISTE.md` | manuelle Prüfpunkte (`ok`/`mangel`/`offen`/`na`), Berichtstexte zu Mängeln (`MAENGEL`) |
+| `src/wcag.mjs` | die 50 Kriterien der WCAG 2.1 A/AA für die Ergebnistabelle im Bericht |
 | `vorlagen/` | `shop-konfig.json`, `manuell.json` |
-| `test/` | Demo-Shop mit absichtlichen Fehlern, `run-demo.mjs` mit allen Erwartungen |
+| `test/` | Demo-Shop mit absichtlichen Fehlern, `run-demo.mjs` mit allen Erwartungen (Teile einzeln: `demo`, `sonderfaelle`, `website`, `bedienung`) |
 | `website/` | Website (HTML/CSS/JS, Bilder in `bild/`, eigene Schriften in `schrift/`, `_headers`), Deploy über `wrangler.jsonc`; Dateien im Einzelnen: `website/README.md` |
 | `modell/` | Blender-Skripte (Python) für alle 3D-Bilder der Website, wird nicht ausgeliefert; Ablauf: `modell/README.md` |
 

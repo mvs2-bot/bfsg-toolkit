@@ -1,5 +1,6 @@
 {
   "kunde": "Beispiel-Shop GmbH",
+  "pruefer": "",
   "klicken": [],
   "seiten": [
     {
@@ -12,7 +13,8 @@
     },
     {
       "name": "Produktseite",
-      "url": "https://www.beispiel-shop.de/produkt/shirt-blau"
+      "url": "https://www.beispiel-shop.de/produkt/shirt-blau",
+      "dannKlicken": "In den Warenkorb"
     },
     {
       "name": "Suche",
