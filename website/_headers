@@ -12,9 +12,10 @@
 /beispielbericht.pdf
   ! Content-Security-Policy
 
-# Bilder und Schriften einen Tag im Browser behalten
+# Bilder und Schriften eine Stunde im Browser behalten. Nicht länger: Die Regel gilt auch für 404-Antworten,
+# und direkt nach einer Veröffentlichung fehlen einzelne neue Dateien für einige Sekunden.
 /bild/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600
 
 /schrift/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600
