@@ -30,7 +30,11 @@ Text ist weiß oder `#111`, nie farbig (Ausnahme: Fehlermeldung und Stempel in R
 5. **Befund**: Blatt aus dem Beispielbericht.
 6. **Kassenzettel**: drei Pakete, werden beim Hinscrollen gedruckt, die Wahl bekommt den Stempel „Ausgewählt“.
 7. **Schubladenschrank**: Häufige Fragen (`details`).
-8. **Postkarte**: Anfrageformular, adressiert an uns.
+8. **Postkarte**: Anfrageformular, adressiert an uns. Der Poststempel trägt den Tag, an dem das BFSG in Kraft trat.
+
+## Bericht (`src/bericht/`)
+
+Das Deckblatt ist die Ampel: dunkler Laden bei schweren Barrieren oder unvollständiger Prüfung, halb repariert bei kleineren Hürden, bunt ohne Befund. Danach weiße Blätter, schwarze Schrift, kräftige Linien. Priorität steht immer als Wort im farbigen Feld. Der Bericht ist selbst barrierefrei (PDF mit Struktur und Sprache, Test prüft es).
 
 ## Wiederkehrende Teile
 

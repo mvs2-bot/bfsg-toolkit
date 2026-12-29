@@ -187,7 +187,7 @@
       <div class="probe-text">
         <h2 id="probe-titel">So sieht ein Befund im Bericht aus</h2>
         <p>Problem, Auswirkung, Lösung und Fundstelle in klarer Sprache. Ihre Agentur kann direkt damit arbeiten. Der Auszug stammt aus dem Bericht zu unserem absichtlich fehlerhaften Demo-Shop.</p>
-        <a class="knopf" href="beispielbericht.pdf">Ganzen Beispielbericht ansehen (PDF, 140 KB)</a>
+        <a class="knopf" href="beispielbericht.pdf">Ganzen Beispielbericht ansehen (PDF, 315 KB)</a>
       </div>
       <figure class="papier wirft" aria-labelledby="papier-titel">
         <figcaption id="papier-titel">Auszug aus dem Beispielbericht</figcaption>
@@ -320,7 +320,11 @@
           </div>
         </form>
         <div class="karte-rechts">
-          <img class="marke-bild" src="bild/teile/briefmarke.webp" width="450" height="558" alt="" loading="lazy">
+          <div class="marke-feld" aria-hidden="true">
+            <img class="marke-bild" src="bild/teile/briefmarke.webp" width="450" height="558" alt="" loading="lazy">
+            <!-- Poststempel mit dem Tag, an dem das BFSG in Kraft trat -->
+            <svg class="poststempel" viewBox="0 0 316 124"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="62" cy="62" r="58"/><circle cx="62" cy="62" r="36"/><path d="M112 30q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0M112 46q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0M112 62q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0M112 78q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0M112 94q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0q10 -9 20 0t20 0"/></g><path id="stempelring" fill="none" d="M62 105a43 43 0 1 1 .1 0"/><text><textPath href="#stempelring" startOffset="50%">BFSG in Kraft</textPath></text><text x="62" y="68">28.6.25</text></svg>
+          </div>
           <p class="anschrift">An<br><strong>bfsg-checkup.de</strong><br><a href="mailto:kontakt@bfsg-checkup.de">kontakt@bfsg-checkup.de</a></p>
           <div class="karte-senden" data-senden hidden>
             <button class="knopf" type="submit" form="anfrage">E-Mail vorbereiten</button>

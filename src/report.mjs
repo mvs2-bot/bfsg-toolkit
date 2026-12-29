@@ -87,83 +87,112 @@ function handyText(s) {
   return 'In Ordnung';
 }
 
+// Schriften und Deckblatt stecken in der Datei, damit bericht.html auch allein beim Kunden funktioniert.
+const bericht = (name) => new URL(`./bericht/${name}`, import.meta.url);
+const eingebettet = (name, typ) => `data:${typ};base64,${fs.readFileSync(bericht(name)).toString('base64')}`;
+const schrift = (familie, gewicht, name) => `@font-face { font-family: ${familie}; font-weight: ${gewicht}; src: url(${eingebettet(name, 'font/woff2')}) format("woff2"); }`;
+const cssText = (s) => `"${String(s).replace(/[^\p{L}\p{N} .,-]/gu, (c) => `\\${c.codePointAt(0).toString(16)} `)}"`;
+const datum = scan.datum.split('-').reverse().join('.');
+
+// Das Deckblatt zeigt den Laden so weit repariert, wie es das Ergebnis hergibt.
+const DUNKEL = 'Ein Laden, komplett in Dunkelgrün, mit Stufe vor der Tür und Kartons im Fenster. Ein Mann im Rollstuhl und eine Frau mit Blindenhund stehen davor.';
+const deck = {
+  rot: { bild: 'laden-rot.jpg', alt: DUNKEL, satz: 'Hier kommt nicht jeder rein.' },
+  grau: { bild: 'laden-rot.jpg', alt: DUNKEL, satz: 'Noch nicht fertig geprüft.' },
+  gelb: { bild: 'laden-gelb.jpg', alt: 'Ein Laden, zur Hälfte repariert: Rampe, Tür und Klingeln sind farbig, Schild und Schaufenster noch dunkelgrün.', satz: 'Ein paar Hürden bleiben.' },
+  gruen: { bild: 'laden-gruen.jpg', alt: 'Ein bunter Laden mit lesbarem Schild, vollem Schaufenster, Rampe und offener Tür.', satz: offeneManuell > 0 ? 'Bisher keine Barrieren gefunden.' : 'Keine Barrieren gefunden.' },
+}[gesamt];
+
+const prio = (stufe) => `<span class="prio ${stufe.toLowerCase()}">${stufe}</span>`;
+// Am Handy lassen sich breite Tabellen seitlich schieben, auch mit der Tastatur (tabindex).
+const tabelle = (name, kopf, zeilen) => `<div class="rolle" role="region" aria-label="${name}" tabindex="0"><table><thead><tr>${kopf.map((k) => `<th scope="col"${k === 'Stellen' ? ' class="zahl"' : ''}>${k}</th>`).join('')}</tr></thead><tbody>${zeilen.join('')}</tbody></table></div>`;
+const verstoesseVon = (s) => (s.verstoesse ?? []).reduce((n, v) => n + v.anzahl, 0);
+const seitenText = `${shopSeiten.length} ${shopSeiten.length === 1 ? 'Seite' : 'Seiten'} des Kaufprozesses`;
+
 const html = `<!doctype html>
-<html lang="de"><head><meta charset="utf-8">
-<title>Barrierefreiheits-Prüfbericht ${esc(scan.kunde)}</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfbericht Barrierefreiheit: ${esc(scan.kunde)}</title>
 <style>
-  :root { --text:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --rot:#b42318; --gelb:#9a6700; --gruen:#1a7f37; --akzent:#2f4fb5; }
-  * { box-sizing: border-box; }
-  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background:#fff; margin: 0 auto; max-width: 900px; padding: 32px 24px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 32px 0 8px; border-bottom: 2px solid var(--line); padding-bottom: 4px; }
-  h3 { font-size: 16px; margin: 20px 0 4px; }
-  .meta { color: var(--muted); margin-bottom: 20px; }
-  .ampel { border-left: 6px solid; padding: 12px 16px; background: #f6f6f9; }
-  .ampel.rot { border-color: var(--rot); } .ampel.gelb { border-color: var(--gelb); } .ampel.gruen { border-color: var(--gruen); } .ampel.grau { border-color: var(--muted); }
-  .kacheln { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
-  .kachel { flex: 1 1 108px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
-  .kachel b { display: block; font-size: 24px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
-  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
-  th { background: #f6f6f9; }
-  .p-Hoch { color: var(--rot); font-weight: 600; } .p-Mittel { color: var(--gelb); font-weight: 600; } .p-Niedrig { color: var(--muted); }
-  .befund { border: 1px solid var(--line); border-radius: 8px; padding: 4px 16px 12px; margin: 12px 0; page-break-inside: avoid; }
-  code { font-size: 12px; background: #f1f1f5; padding: 1px 4px; border-radius: 3px; word-break: break-all; }
-  .hinweis { color: var(--muted); font-size: 13px; }
-  @media print { body { padding: 0; } h2 { page-break-after: avoid; } }
+${schrift('Anybody', 900, 'anybody-900.woff2')}
+${schrift('Atkinson', 400, 'atkinson-400.woff2')}
+${schrift('Atkinson', 700, 'atkinson-700.woff2')}
+${fs.readFileSync(bericht('bericht.css'), 'utf8')}
+@page {
+  @bottom-left { content: "bfsg-checkup.de"; font: 700 9pt Atkinson; }
+  @bottom-center { content: ${cssText(`Prüfbericht ${scan.kunde}, ${datum}`)}; font: 400 9pt Atkinson; }
+  @bottom-right { content: "Seite " counter(page) " von " counter(pages); font: 400 9pt Atkinson; }
+}
+@page :first { @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
 </style></head><body>
-<h1>Barrierefreiheits-Prüfbericht</h1>
-<div class="meta">${esc(scan.kunde)} · Prüfdatum ${esc(scan.datum)} · Maßstab WCAG 2.1 Stufe AA (EN 301 549) · ${shopSeiten.length} ${shopSeiten.length === 1 ? 'Seite' : 'Seiten'} des Kaufprozesses</div>
-
-<div class="ampel ${gesamt}"><strong>Ergebnis:</strong> ${gesamtText}</div>
-<div class="kacheln">
-  <div class="kachel"><b class="p-Hoch">${zaehle('Hoch')}</b>Befunde hohe Priorität</div>
-  <div class="kachel"><b class="p-Mittel">${zaehle('Mittel')}</b>Befunde mittlere Priorität</div>
-  <div class="kachel"><b>${zaehle('Niedrig')}</b>Befunde niedrige Priorität</div>
-  <div class="kachel"><b>${fokusProbleme.length}</b>Elemente ohne sichtbaren Tastaturfokus</div>
-  <div class="kachel"><b>${maengel.length}</b>Mängel aus der Prüfung von Hand</div>
-</div>
-
-<h2>Geprüfte Seiten</h2>
-<table><tr><th>Seite</th><th>Adresse</th><th>Verstöße (Stellen)</th><th>Handy-Ansicht 320 px</th></tr>
-${scan.seiten.map((s) => `<tr><td>${esc(s.name)}</td><td><code>${esc(s.url)}</code></td><td>${s.fehler ? 'Nicht prüfbar: ' + esc(s.fehler) : (s.verstoesse ?? []).reduce((n, v) => n + v.anzahl, 0)}</td><td>${handyText(s)}</td></tr>`).join('')}
-</table>
+<header class="deck">
+  <div class="deck-text">
+    <p class="marke"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M2 28.5 18 23h12v5.5z"/><path fill="#ffc814" d="M19 5h9.5v18H19z"/><circle cx="21.4" cy="14.4" r="1.4" fill="#0b5a43"/></svg>bfsg-checkup.de</p>
+    <h1>Prüfbericht Barrierefreiheit<br>${esc(scan.kunde)}, ${datum}</h1>
+    <p class="satz">${deck.satz}</p>
+    <div class="ampel ${gesamt}">${gesamtText}</div>
+  </div>
+  <img src="${eingebettet(deck.bild, 'image/jpeg')}" alt="${deck.alt}">
+</header>
+<main class="inhalt">
+<h2>Ergebnis in Zahlen</h2>
+<dl class="zahlen">
+  <div><dt>Befunde hohe Priorität</dt><dd>${zaehle('Hoch')}</dd></div>
+  <div><dt>Befunde mittlere Priorität</dt><dd>${zaehle('Mittel')}</dd></div>
+  <div><dt>Befunde niedrige Priorität</dt><dd>${zaehle('Niedrig')}</dd></div>
+  <div><dt>Elemente ohne sichtbaren Tastatur&shy;fokus</dt><dd>${fokusProbleme.length}</dd></div>
+  <div><dt>Mängel aus der Prüfung von Hand</dt><dd>${maengel.length}</dd></div>
+</dl>
+<dl class="eckdaten">
+  <dt>Geprüft</dt><dd>${esc(scan.kunde)}, ${seitenText}</dd>
+  <dt>Prüfdatum</dt><dd>${datum}</dd>
+  <dt>Maßstab</dt><dd>WCAG 2.1 Stufe AA (EN 301 549)</dd>
+  <dt>Werkzeuge</dt><dd>${esc(scan.werkzeug)}</dd>
+</dl>
 
 <h2>Befunde im Überblick</h2>
-${liste.length === 0 ? `<p>${fehlerSeiten.length === shopSeiten.length ? 'Keine Seite war prüfbar.' : 'Keine automatisch erkennbaren Verstöße.'}</p>` : `<table><tr><th>Priorität</th><th>Befund</th><th>Stellen</th><th>Seiten</th><th>WCAG</th></tr>
-${liste.map((b) => `<tr><td class="p-${b.prio.stufe}">${b.prio.stufe}</td><td>${esc(b.text.titel)}</td><td>${b.anzahl}</td><td>${esc(b.seiten.join(', '))}</td><td>${esc(b.text.wcag)}</td></tr>`).join('')}
-</table>`}
+${liste.length === 0 ? `<p>${fehlerSeiten.length === shopSeiten.length ? 'Keine Seite war prüfbar.' : 'Keine automatisch erkennbaren Verstöße.'}</p>` : tabelle('Befunde im Überblick', ['Priorität', 'Befund', 'Seiten', 'WCAG', 'Stellen'],
+  liste.map((b) => `<tr><td>${prio(b.prio.stufe)}</td><td>${esc(b.text.titel)}</td><td>${esc(b.seiten.join(', '))}</td><td>${esc(b.text.wcag)}</td><td class="zahl">${b.anzahl}</td></tr>`))}
+
+<h2>Geprüfte Seiten</h2>
+${tabelle('Geprüfte Seiten', ['Seite', 'Adresse', 'Handy-Ansicht 320 px', 'Stellen'],
+  scan.seiten.map((s) => `<tr><td>${esc(s.name)}</td><td><code>${esc(s.url)}</code></td><td>${handyText(s)}</td><td class="zahl">${s.fehler ? 'Nicht prüfbar: ' + esc(s.fehler) : verstoesseVon(s)}</td></tr>`))}
 
 ${liste.length ? '<h2>Befunde im Detail</h2>' : ''}
-${liste.map((b) => `<div class="befund">
-  <h3><span class="p-${b.prio.stufe}">${b.prio.stufe}</span> · ${esc(b.text.titel)}</h3>
-  ${b.text.wirkung ? `<p><strong>Auswirkung:</strong> ${esc(b.text.wirkung)}</p>` : ''}
-  <p><strong>Lösung:</strong> ${esc(b.text.fix)}</p>
-  <p class="hinweis">Beispiele (${stellen(b.anzahl)} insgesamt):</p>
-  <ul>${b.beispiele.slice(0, 4).map((x) => `<li>${esc(x.seite)}: <code>${esc(x.selektor)}</code></li>`).join('')}</ul>
-</div>`).join('')}
+${liste.map((b) => `<section class="befund">
+  <div>
+    ${prio(b.prio.stufe)}
+    <h3>${esc(b.text.titel)}</h3>
+    <p class="klein">${b.text.wcag ? `WCAG ${esc(b.text.wcag)}<br>` : ''}${stellen(b.anzahl)}</p>
+  </div>
+  <dl>
+    ${b.text.wirkung ? `<dt>Auswirkung</dt><dd>${esc(b.text.wirkung)}</dd>` : ''}
+    <dt>Lösung</dt><dd>${esc(b.text.fix)}</dd>
+    <dt>${b.anzahl > 4 ? 'Fundstellen, Auswahl' : b.anzahl === 1 ? 'Fundstelle' : 'Fundstellen'}</dt>
+    <dd><ul>${b.beispiele.slice(0, 4).map((x) => `<li>${esc(x.seite)}: <code>${esc(x.selektor)}</code></li>`).join('')}</ul></dd>
+  </dl>
+</section>`).join('')}
 
 <h2>Tastaturbedienung</h2>
-${tabElemente === 0 ? '<p>Es wurden keine per Tab erreichbaren Elemente gefunden.</p>' : fokusProbleme.length === 0 ? '<p>Bei allen per Tab erreichten Elementen war der Fokus erkennbar.</p>' : `<p>Bei diesen Elementen sieht man beim Navigieren mit der Tastatur nicht, wo man sich befindet (WCAG 2.4.7):</p>
-<table><tr><th>Seite</th><th>Element</th><th>Text</th></tr>${fokusProbleme.slice(0, 15).map((f) => `<tr><td>${esc(f.seite)}</td><td><code>${esc(f.selektor)}</code></td><td>${esc(f.name)}</td></tr>`).join('')}</table>
-${fokusProbleme.length > 15 ? `<p class="hinweis">Gezeigt sind 15 von ${fokusProbleme.length} Elementen.</p>` : ''}`}
-${rahmen.length ? `<p class="hinweis">Eingebettete Rahmen, deren Inhalt von Hand zu prüfen ist: ${esc(rahmen.join('; '))}.</p>` : ''}
+${tabElemente === 0 ? '<p>Es wurden keine per Tab erreichbaren Elemente gefunden.</p>' : fokusProbleme.length === 0 ? '<p>Bei allen per Tab erreichten Elementen war der Fokus erkennbar.</p>' : `<p class="absatz">Bei diesen Elementen sieht man beim Navigieren mit der Tastatur nicht, wo man sich befindet (WCAG 2.4.7).</p>
+${tabelle('Elemente ohne sichtbaren Fokus', ['Seite', 'Element', 'Text'], fokusProbleme.slice(0, 15).map((f) => `<tr><td>${esc(f.seite)}</td><td><code>${esc(f.selektor)}</code></td><td>${esc(f.name) || 'ohne Text'}</td></tr>`))}
+${fokusProbleme.length > 15 ? `<p class="absatz">Gezeigt sind 15 von ${fokusProbleme.length} Elementen.</p>` : ''}`}
+${rahmen.length ? `<p class="absatz">Eingebettete Rahmen, deren Inhalt von Hand zu prüfen ist: ${esc(rahmen.join('; '))}.</p>` : ''}
 
 ${unklar.length ? `<h2>Automatisch nicht eindeutig</h2>
-<p>Diese Stellen konnte der Scan nicht sicher bewerten, zum Beispiel Text auf einem Bild. Sie sind kein Befund, sondern werden von Hand nachgeprüft:</p>
-<table><tr><th>Verdacht</th><th>Stellen</th><th>Seiten</th><th>WCAG</th></tr>
-${unklar.map((b) => `<tr><td>${esc(b.text.titel)}</td><td>${b.anzahl}</td><td>${esc(b.seiten.join(', '))}</td><td>${esc(b.text.wcag)}</td></tr>`).join('')}
-</table>` : ''}
+<p class="absatz">Diese Stellen konnte der Scan nicht sicher bewerten, zum Beispiel Text auf einem Bild. Sie sind kein Befund, sondern werden von Hand nachgeprüft.</p>
+${tabelle('Automatisch nicht eindeutig', ['Verdacht', 'Seiten', 'WCAG', 'Stellen'], unklar.map((b) => `<tr><td>${esc(b.text.titel)}</td><td>${esc(b.seiten.join(', '))}</td><td>${esc(b.text.wcag)}</td><td class="zahl">${b.anzahl}</td></tr>`))}` : ''}
 
-<h2>Manuelle Prüfung</h2>
-<p>${offeneManuell === 0 ? 'Alle manuellen Prüfpunkte wurden bearbeitet.' : `${offeneManuell} von ${CHECKLISTE.length} Prüfpunkten sind noch offen.`}</p>
-<table><tr><th>Nr.</th><th>Bereich</th><th>Prüfpunkt</th><th>Ergebnis</th></tr>
-${CHECKLISTE.map((p) => { const m = ergebnisVon(p); return `<tr><td>${p.id}</td><td>${esc(p.bereich)}</td><td>${esc(p.pruefung)}${m.notiz ? `<br><span class="hinweis">${esc(m.notiz)}</span>` : ''}</td><td>${STATUS[m.status]}</td></tr>`; }).join('')}
-</table>
+<h2>Prüfung von Hand</h2>
+<p class="absatz">${offeneManuell === 0 ? 'Alle Prüfpunkte wurden bearbeitet.' : `${offeneManuell} von ${CHECKLISTE.length} Prüfpunkten sind noch offen.`}</p>
+${tabelle('Prüfung von Hand', ['Nr.', 'Bereich', 'Prüfpunkt', 'Ergebnis'], CHECKLISTE.map((p) => {
+  const m = ergebnisVon(p);
+  return `<tr><td>${p.id}</td><td class="kurz">${esc(p.bereich)}</td><td>${esc(p.pruefung)}${m.notiz ? `<br><strong>${esc(m.notiz)}</strong>` : ''}</td><td class="kurz">${m.status === 'mangel' ? `<span class="prio ${(m.prio ?? 'Hoch').toLowerCase()}">Mangel</span>` : STATUS[m.status]}</td></tr>`;
+}))}
 
 <h2>Hinweise zum Bericht</h2>
-<p class="hinweis">Automatische Tests erkennen erfahrungsgemäß nur einen Teil aller Barrieren; deshalb ergänzt die manuelle Prüfung den Scan. Dieser Bericht ist eine technische Prüfung nach WCAG 2.1 AA und keine Rechtsberatung. Ob und in welchem Umfang das Barrierefreiheitsstärkungsgesetz (BFSG) auf Ihr Unternehmen anwendbar ist, klären Sie bitte mit einer Rechtsberatung.</p>
-${fehlerSeiten.length ? `<p class="hinweis">Nicht prüfbar waren: ${esc(fehlerSeiten.map((s) => s.name).join(', '))}.</p>` : ''}
-<p class="hinweis">Werkzeuge: ${esc(scan.werkzeug)}.</p>
+<p class="absatz">Automatische Tests erkennen erfahrungsgemäß nur einen Teil aller Barrieren. Deshalb ergänzt die Prüfung von Hand den Scan. Dieser Bericht ist eine technische Prüfung nach WCAG 2.1 AA und keine Rechtsberatung. Ob und in welchem Umfang das Barrierefreiheitsstärkungsgesetz (BFSG) auf Ihr Unternehmen anwendbar ist, klären Sie bitte mit einer Rechtsberatung.</p>
+${fehlerSeiten.length ? `<p class="absatz">Nicht prüfbar waren: ${esc(fehlerSeiten.map((s) => s.name).join(', '))}.</p>` : ''}
+</main>
 </body></html>`;
 
 const htmlDatei = path.join(ordner, 'bericht.html');
@@ -171,6 +200,7 @@ fs.writeFileSync(htmlDatei, html);
 const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(pathToFileURL(path.resolve(htmlDatei)).href);
-await page.pdf({ path: path.join(ordner, 'bericht.pdf'), format: 'A4', margin: { top: '18mm', bottom: '18mm', left: '16mm', right: '16mm' }, printBackground: true });
+// tagged: Überschriften, Tabellen und Alternativtexte bleiben im PDF für Screenreader erhalten.
+await page.pdf({ path: path.join(ordner, 'bericht.pdf'), preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
 await browser.close();
 console.log(`Bericht: ${htmlDatei} und bericht.pdf`);

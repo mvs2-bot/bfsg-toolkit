@@ -16,7 +16,7 @@ Klasse **C** (Node/npm). Sprache in UI, Texten, Kommentaren, Commits: Deutsch. A
 | Pfad | Inhalt |
 | --- | --- |
 | `src/scan.mjs` | Scan je Konfig oder URL → `ergebnisse/<shop>-<datum>/` (scan.json, Screenshots) |
-| `src/report.mjs` | Bericht `bericht.html` + `bericht.pdf` aus einem Ergebnisordner |
+| `src/report.mjs`, `src/bericht/` | Bericht `bericht.html` + `bericht.pdf` aus einem Ergebnisordner; Stil, Schriften und die drei Deckblätter |
 | `src/regeln-de.mjs` | deutsche Texte zu allen axe-Regeln für WCAG 2.1 A/AA (Test meldet fehlende, z. B. nach einem axe-Update) |
 | `src/checkliste.mjs`, `CHECKLISTE.md` | manuelle Prüfpunkte (`ok`/`mangel`/`offen`/`na`) |
 | `vorlagen/` | `shop-konfig.json`, `manuell.json` |

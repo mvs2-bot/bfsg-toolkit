@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
@@ -69,6 +70,23 @@ const SONDERFAELLE = {
   '/banner': huelle('<div id="c"></div><script>if(!localStorage.ok){c.innerHTML="<div style=\'width:900px\'><button onclick=\'localStorage.ok=1;this.parentNode.remove()\'>Akzeptieren</button></div>"}</script>'),
 };
 
+// Der Bericht geht an Kunden und muss selbst barrierefrei sein: 0 Verstöße am Bildschirm, PDF mit Struktur und Sprache.
+async function berichtPruefen(ordner) {
+  const browser = await chromium.launch();
+  try {
+    const p = await (await browser.newContext({ viewport: { width: 320, height: 800 } })).newPage();
+    await p.goto(pathToFileURL(path.resolve(ordner, 'bericht.html')).href);
+    const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    assert.deepEqual(violations.map((v) => v.id), [], 'Bericht');
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 320, 'Bericht: seitliches Scrollen');
+  } finally {
+    await browser.close();
+  }
+  const pdf = fs.readFileSync(path.join(ordner, 'bericht.pdf'), 'latin1');
+  assert.match(pdf, /\/Marked true/);
+  assert.match(pdf, /\/Lang \(de\)/);
+}
+
 async function demoShop() {
   const b = 'http://localhost:8765';
   const { ordner, html, ampel, seite } = await pruefe('Demo-Shop', [['Startseite', `${b}/index.html`], ['Produktseite', `${b}/produkt.html`], ['Checkout', `${b}/checkout.html`]]);
@@ -79,7 +97,8 @@ async function demoShop() {
   assert.equal(seite('Startseite').reflow.horizontalesScrollen, true);
   assert.equal(seite('Checkout').reflow.horizontalesScrollen, false);
   assert.equal(ampel, 'rot');
-  assert.match(html, /· 3 Seiten des Kaufprozesses/);
+  assert.match(html, /3 Seiten des Kaufprozesses/);
+  await berichtPruefen(ordner);
   return ordner;
 }
 

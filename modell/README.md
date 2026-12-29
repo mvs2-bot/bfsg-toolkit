@@ -10,7 +10,8 @@ Alle Bilder der Startseite kommen aus diesen Blender-Skripten. Der Ordner wird n
 | `overlay.py` | Kamerafahrt um die aufgemalte Rampe, 54 Bilder (0 bis 29 Rundgang, 30 bis 39 echte Rampe, 40 bis 53 Fahrt zur Tür) |
 | `haus.py` | vier Etagen (je dunkel und hell, `breit` und `hoch`) und die Aufzugkabine |
 | `teile.py` | Messingplatte, Klingelknöpfe, Schubladenfront, Knauf |
-| `schrift.py`, `umwandeln.sh` | Schriften für Blender, Umwandlung in WebP |
+| `schrift.py`, `umwandeln.sh` | Schriften für Blender und den Bericht, Umwandlung in WebP |
+| `standbild.mjs` | Laden aus `website/laden.js` als Einzelbild: Standbilder der Website, Deckblätter des Berichts (`src/bericht/laden-*.jpg`: rot = `0`, gelb = `14`, gruen = `1234`, je `hoch`, Feinheit 1.6, unten auf A4 zugeschnitten) |
 
 ## Neu rechnen
 
