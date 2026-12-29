@@ -27,6 +27,15 @@
 
   abschnitt.classList.add('faehrt');
   leinwand.hidden = false;
+  x.fillStyle = WAND; // bis das erste Bild da ist
+  x.fillRect(0, 0, leinwand.width, leinwand.height);
+
+  // Die Bilder der Fahrt warten, bis der Laden oben fertig ist oder jemand scrollt
+  const dran = new Promise((ok) => {
+    addEventListener('laden-fertig', ok, { once: true });
+    addEventListener('scroll', ok, { once: true, passive: true });
+    setTimeout(ok, 8000);
+  });
 
   // Am Anfang und am Ende steht die Kamera länger: Dort kommen zuletzt die schärferen Standbilder.
   let warten = 0;
@@ -128,7 +137,7 @@
   };
   const start = () => { if (!laeuft && nah) { laeuft = true; requestAnimationFrame(bild); } };
 
-  new IntersectionObserver(([e]) => { nah = e.isIntersecting; if (nah) { ladeSatz(); start(); } }, { rootMargin: '120% 0px' }).observe(abschnitt);
+  new IntersectionObserver(([e]) => { nah = e.isIntersecting; if (nah) dran.then(() => { ladeSatz(); start(); }); }, { rootMargin: '120% 0px' }).observe(abschnitt);
   addEventListener('scroll', start, { passive: true });
   const messen = () => {
     const r = document.createRange();
@@ -136,5 +145,5 @@
     textRechts = r.getBoundingClientRect().right;
   };
   document.fonts.ready.then(() => { messen(); gezeichnet = -1; start(); });
-  new ResizeObserver(() => { messen(); if (nah) ladeSatz(); gezeichnet = -1; start(); }).observe(leinwand);
+  new ResizeObserver(() => { messen(); if (satz) ladeSatz(); gezeichnet = -1; start(); }).observe(leinwand);
 })();

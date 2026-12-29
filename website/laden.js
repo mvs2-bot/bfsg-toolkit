@@ -394,6 +394,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),q=px/res,u=(px-mr.
       zeiger = [-0.05 + e * (h ? 0.6 : 0.42), 0.05 + Math.sin(e * Math.PI) * 0.28 + e * (h ? 0.24 : 0.3)];
     });
     for (const k of ['1', '2', '12']) await satz(k).catch(() => {});
+    dispatchEvent(new Event('laden-fertig'));
   })();
   let uhr;
   new ResizeObserver(() => { clearTimeout(uhr); uhr = setTimeout(baueAuf, 60); }).observe(buehne);
