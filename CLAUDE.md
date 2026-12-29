@@ -20,8 +20,9 @@ Klasse **C** (Node/npm). Sprache in UI, Texten, Kommentaren, Commits: Deutsch. A
 | `src/regeln-de.mjs` | deutsche Texte zu allen axe-Regeln für WCAG 2.1 A/AA (Test meldet fehlende, z. B. nach einem axe-Update) |
 | `src/checkliste.mjs`, `CHECKLISTE.md` | manuelle Prüfpunkte (`ok`/`mangel`/`offen`/`na`) |
 | `vorlagen/` | `shop-konfig.json`, `manuell.json` |
-| `test/` | Demo-Shop mit absichtlichen Fehlern (Checkout = Beispielbefunde in Fig. 1 der Website, beides gleich halten), `run-demo.mjs` mit allen Erwartungen |
-| `website/` | Website (HTML/CSS, eigene Schriften in `schrift/`, `_headers`), Deploy über `wrangler.jsonc` |
+| `test/` | Demo-Shop mit absichtlichen Fehlern, `run-demo.mjs` mit allen Erwartungen |
+| `website/` | Website (HTML/CSS/JS, Bilder in `bild/`, eigene Schriften in `schrift/`, `_headers`), Deploy über `wrangler.jsonc`; Dateien im Einzelnen: `website/README.md` |
+| `modell/` | Blender-Skripte (Python) für alle 3D-Bilder der Website, wird nicht ausgeliefert; Ablauf: `modell/README.md` |
 
 ## Einrichtung
 - Node ≥ 20, `npm install`, `npx playwright install chromium` (in der Cloud weglassen: Playwright ist auf die Version festgelegt, die zum vorinstallierten Chromium passt).
@@ -29,5 +30,6 @@ Klasse **C** (Node/npm). Sprache in UI, Texten, Kommentaren, Commits: Deutsch. A
 ## Website
 - `_headers` setzt eine strenge CSP: keine Inline-Skripte, keine `style`-Attribute, nur eigene Dateien.
 - Statisch, ohne Framework, ohne Cookies/Tracking, keine externen Schriften oder Skripte; Deploy über Wrangler (Cloudflare), nicht GitHub Pages.
+- 3D-Bilder nie von Hand ändern, sondern im Modell und neu rechnen. Startbild (WebGL2, `laden.js`) und Rampenfahrt (`fahrt.js`) brauchen immer die Rückfallbilder für ohne Skript, ohne WebGL2 und reduzierte Bewegung.
 - Muss selbst barrierefrei sein (WCAG 2.1 AA): kein seitliches Scrollen ab 320 px, Fokus sichtbar, Kontraste; vor dem Push Handy (390) und Desktop (1470) hell prüfen.
 - Bericht und Website sind technische Prüfung, keine Rechtsberatung (Hinweis beibehalten).

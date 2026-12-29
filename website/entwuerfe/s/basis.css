@@ -1,8 +1,0 @@
-@font-face{font-family:Federant;src:url(federant.woff2);font-display:swap}
-@font-face{font-family:Atk;src:url(atkinson.woff2);font-weight:200 800;font-display:swap}
-@font-face{font-family:Anybody;src:url(anybody.woff2);font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:Gasoek;src:url(gasoek.woff2);font-display:swap}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:Atk,sans-serif;font-size:18px;line-height:1.5}
-.weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-button{font:inherit;color:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

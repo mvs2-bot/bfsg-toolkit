@@ -1,49 +1,48 @@
-# Design: Prüfzeichnung
+# Design: Der Laden
 
-Seit 2026-10-28. Die Seite sieht aus wie ein technisches Zeichenblatt: Tusche auf weißem Bogen, Rahmen mit Feldeinteilung, Schriftfeld, nummerierte Figuren. Barrieren werden wie Bauteile mit Nummer und Hinweislinie gekennzeichnet.
-
-## Thema Studio (seit 2026-11-20)
-
-Auf Stefans Wunsch mit dem Hallmark-Thema „Studio“ neu eingefärbt (Restyle, Layout unverändert): kühles Prüfpapier, blauschwarze Tinte, Hedvig Letters Serif für Überschriften, Geist für Text, ein Kadmium-Orange als einziges Signal. Orange füllt den Hauptknopf und zeichnet Konstruktion (Hinweislinien, Markierungen), nie Text.
+Seit 2026-12-29 (ersetzt „Prüfzeichnung“ und „Studio“). Leitidee: Ein Onlineshop ist ein Laden. Barrieren sind Stufen, Türen ohne Klinke, Kartons ohne Aufschrift. Die Welt der Seite ist einfarbig tannengrün, nur Menschen haben von Anfang an Farbe. Erst was repariert ist, wird bunt. Wer die Seite liest, repariert den Laden Abschnitt für Abschnitt.
 
 ## Farben (`website/style.css`, `:root`)
 
 | Name | Wert | Rolle |
 |---|---|---|
-| `--color-paper` | `oklch(97.2% 0.006 215)` | Bogen |
-| `--color-paper-2` | `oklch(94% 0.009 215)` | Tisch um den Bogen, Tabellenkopf |
-| `--color-paper-hi` | `oklch(99% 0.004 215)` | gedruckte Stücke (Schriftfeld, Mailblock), Nebenknopf |
-| `--color-ink` | `oklch(16% 0.032 250)` | Text, Linien |
-| `--color-ink-2` | `oklch(34% 0.022 245)` | Nebentext |
-| `--color-rule` | `oklch(84% 0.010 225)` | feine Trennlinien |
-| `--color-accent` | `oklch(68% 0.172 50)` | Hauptknopf (Tinte auf Orange), Hinweislinien, Markierungen |
-| `--color-focus` | `oklch(52% 0.15 48)` | Fokusrahmen |
+| `--tanne` | `#0b5a43` | Grundton, alles Unreparierte |
+| `--tanne-tief` | `#073d2d` | Kopf-Markise, Fuß, Schacht, Schrank |
+| `--rot` | `#cf2c15` | Ladenfront, Priorität „Hoch“ |
+| `--gelb` | `#ffc814` | Hauptknopf (Anhänger), Rampe, Markise, Fragen |
+| `--rosa` | `#ff8fb8` | Kontakt |
+| `--blau` | `#2a5bd0` | Befund, Hausnummer |
 
-Die alten Rollennamen (`--tusche`, `--graphit`, `--karmin` …) bleiben als Aliase auf diese Werte.
+Text ist weiß oder `#111`, nie farbig (Ausnahme: Fehlermeldung und Stempel in Rot auf Weiß). Weiß steht nur auf Tanne, Rot und Blau, Schwarz auf Gelb, Rosa, Messing und Weiß.
 
 ## Schrift
 
-- Hedvig Letters Serif 400 (eine Strichstärke): Überschriften, Nummern, Paketnamen, Preise
-- Geist 400/500: Fließtext, Beschriftungen, Knöpfe
-- Selbst gehostet in `website/schrift/`, keine externen Quellen.
+- Anybody 900 (variabel, `wdth` 50 bis 150): Überschriften, Preise, Schilder. Auf Kassenzetteln schmal (75 %).
+- Atkinson Hyperlegible Next: Text. Vom Braille Institute für Menschen mit Sehbehinderung entworfen.
+- Selbst gehostet in `website/schrift/` (beide SIL Open Font License).
 
-## Bausteine
+## Abschnitte
 
-- **Bogen und Rahmen**: `.bogen` > `.rahmen` umschließt jede Seite, Feldziffern 1 bis 6 und A bis E am Rand (ab 700 px ausgeblendet).
-- **Blatt**: jeder Abschnitt ist ein `.blatt` mit Linie unten und „Blatt n von 5“ rechts.
-- **Fig.**: Zeichnungen als Inline-SVG, Tusche-Linien, Schraffur als Füllung, Hinweislinien in Orange, Nummer in Tinte.
-- **Umschalter in Fig. 1**: „Mit Mängeln / Behoben“, die einzige größere Bewegung der Seite; behobene Stellen werden Tusche statt Orange.
-- **Formulare**: eckige Felder mit 1 px Tusche, Beschriftung immer sichtbar darüber, Fehlertext unter dem Feld.
-- **Befundliste**: Knöpfe mit `aria-pressed`, heben die Stelle in Fig. 1 hervor.
-- **Schriftfeld**: Tabelle mit Rahmen für Fakten zum Prüfauftrag.
-- **Stückliste**: Pakete als Tabelle, gewählte Zeile mit 2 px Rahmen und oranger Marke.
-- **Knöpfe**: `.knopf` (gefüllt) und `.knopf-leer` (Rahmen), 2 px Radius, innere Haarlinie, gefüllt = Orange, mindestens 44 px hoch.
+1. **Laden** (`laden.js`): 3D-Modell, die Lampe folgt dem Zeiger (am Handy dem Scrollen). Das Wort „nicht“ steht nur als Relief in der Wand. Vier Anhänger reparieren den Laden, danach stimmt der Satz „Hier kommt jeder rein.“
+2. **Aufgemalte Rampe** (`fahrt.js`): Kamerafahrt beim Scrollen. Von vorn eine Rampe, von der Seite Farbe auf Stufen, am Ende eine echte Rampe (6 % Steigung, 6 m, Podest vor der Tür).
+3. **Klingelbrett**: Kurz-Check mit drei Fragen, Antworten sind Klingelknöpfe (echte Radio-Felder). Tageszähler als Hausnummer.
+4. **Haus mit Aufzug**: vier Etagen für die vier Schritte. Der Aufzug fährt per `position: sticky` mit, Licht und Farbe gehen an, wenn er ankommt.
+5. **Befund**: Blatt aus dem Beispielbericht.
+6. **Kassenzettel**: drei Pakete, werden beim Hinscrollen gedruckt, die Wahl bekommt den Stempel „Ausgewählt“.
+7. **Schubladenschrank**: Häufige Fragen (`details`).
+8. **Postkarte**: Anfrageformular, adressiert an uns.
+
+## Wiederkehrende Teile
+
+- **Anhänger** (`.knopf`, `.anhaenger`): Form jedes wichtigen Knopfs, schwingt um sein Loch. Gelb ist die Hauptaktion, Schwarz die zweite.
+- **Lampe** (`data-licht`): Wände sind am Zeiger am hellsten. Gegenstände (`.wirft`) werfen Schatten vom Zeiger weg.
+- **Markise**: Bogenkante am Kopf und über der Ladenfront.
 
 ## Regeln
 
-- Radius höchstens 3 px. Schatten nur für Papier (Bogen, Schriftfeld, Mailblock).
-- Passermarken an gedruckten Stücken (Fig. 1, Schriftfeld, Mailblock), Punktraster nur in Kopf, Startblatt und Fuß.
-- Nie orange Schrift, nie eine orange Fläche außer dem Hauptknopf.
-- Keine Überzeilen über Überschriften.
-- Nummern nur, wo sie etwas bedeuten (Befunde, Ablauf, Positionen).
+- Keine Karten mit runden Ecken, keine Verläufe als Schmuck, keine Icons ohne Bedeutung, keine Überzeilen.
+- Bewegung nur als Antwort auf Zeiger, Klick oder Scrollen, nie in Dauerschleife. Bei `prefers-reduced-motion` stehen Standbilder da, Zustände wechseln sofort.
+- Ohne Skript und ohne WebGL2 ist alles lesbar: Standbild, drei Rampenbilder, E-Mail-Link statt Formular.
+- Leere Wand wird im Shader nie heller, als weißer Text verträgt (4,5 : 1).
+- Bilder kommen aus dem Modell in `modell/`, keine Fotos, keine gekauften Grafiken.
 - Eigener Scan (`src/scan.mjs`) muss auf allen Seiten 0 Befunde liefern.

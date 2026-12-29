@@ -37,7 +37,7 @@ Erstkontakt per E-Mail (mailto kontakt@bfsg-checkup.de), kostenloser Erst-Befund
 
 ## Brand Commitments
 
-Name und Domain bfsg-checkup.de. Logo-Idee Lupe mit Haken. Sprache: Sie-Form, sachlich, ohne Werbesprech.
+Name und Domain bfsg-checkup.de. Logo: gelbe Tür mit weißer Rampe. Sprache: Sie-Form, sachlich, ohne Werbesprech.
 
 ## Evidence on Hand
 

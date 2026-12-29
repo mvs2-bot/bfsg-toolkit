@@ -1,6 +1,7 @@
-// Burger-Menü, Tageszähler seit Inkrafttreten des BFSG, Anfrageformular, Paketauswahl, Kurz-Check zum BFSG und Fig. 1.
-// Ohne Skript bleibt die Navigation einfach sichtbar.
+// Burger-Menü, Lampe und Schatten, Etagenlicht, Tageszähler seit Inkrafttreten des BFSG, Anfrageformular, Paketauswahl und Kurz-Check zum BFSG.
+// Ohne Skript bleibt die Navigation einfach sichtbar und alles ist beleuchtet.
 (function () {
+  document.documentElement.classList.add('js');
   var kopf = document.querySelector('.kopf');
   var knopf = kopf && kopf.querySelector('.burger');
   var menue = kopf && kopf.querySelector('.navi');
@@ -43,10 +44,12 @@
   var EMPFAENGER = 'kontakt@bfsg-checkup.de';
   var anfrage = document.querySelector('[data-anfrage]');
   if (anfrage) {
+    var senden = document.querySelector('[data-senden]');
     var shop = anfrage.elements.shop;
     var fehler = anfrage.querySelector('[data-fehler]');
-    var meldung = anfrage.querySelector('[data-meldung]');
+    var meldung = senden.querySelector('[data-meldung]');
     anfrage.hidden = false;
+    senden.hidden = false;
     document.querySelector('[data-kontakt-mail]').hidden = true;
 
     var zeigeFehler = function (an) {
@@ -83,7 +86,7 @@
       window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff()) + '&body=' + encodeURIComponent(text());
       meldung.textContent = 'Die E-Mail ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.';
     });
-    anfrage.querySelector('[data-kopieren]').addEventListener('click', function () {
+    senden.querySelector('[data-kopieren]').addEventListener('click', function () {
       if (!pruefe()) return;
       var inhalt = 'An: ' + EMPFAENGER + '\r\nBetreff: ' + betreff() + '\r\n\r\n' + text();
       var misslungen = function () { meldung.textContent = 'Kopieren hat nicht geklappt. Schreiben Sie uns bitte direkt an ' + EMPFAENGER + '.'; };
@@ -161,45 +164,55 @@
     });
   }
 
-  // Fig. 1: Befund-Nummer wählen oder darauf zeigen, die Stelle in der Zeichnung wird hervorgehoben.
-  var befundKnoepfe = document.querySelectorAll('[data-zeige]');
-  var teile = document.querySelectorAll('.zeichnung [data-teil]');
-  if (befundKnoepfe.length && teile.length) {
-    var markiere = function (nr) {
-      teile.forEach(function (t) { t.classList.toggle('aktiv', t.getAttribute('data-teil') === nr); });
-    };
-    var zeige = function (nr) {
-      markiere(nr);
-      befundKnoepfe.forEach(function (k) { k.setAttribute('aria-pressed', String(k.getAttribute('data-zeige') === nr)); });
-    };
-    var gedrueckt = function () {
-      var k = document.querySelector('[data-zeige][aria-pressed="true"]');
-      return k ? k.getAttribute('data-zeige') : '';
-    };
-    befundKnoepfe.forEach(function (k) {
-      var nr = k.getAttribute('data-zeige');
-      k.addEventListener('click', function () { zeige(gedrueckt() === nr ? '' : nr); });
-      k.addEventListener('mouseenter', function () { markiere(nr); });
-      k.addEventListener('mouseleave', function () { markiere(gedrueckt()); });
-    });
-    zeige('1');
+  // Kopfzeile: Markise erscheint, sobald gescrollt wird.
+  if (kopf) {
+    var rolle = function () { kopf.classList.toggle('gerollt', window.scrollY > 24); };
+    window.addEventListener('scroll', rolle, { passive: true });
+    rolle();
+  }
 
-    // Umschalter: dieselbe Zeichnung mit Mängeln oder behoben.
-    var umschalter = document.querySelector('[data-umschalter]');
-    var zeichnung = document.querySelector('.zeichnung');
-    var titel = document.getElementById('fig1-t');
-    var TITEL = {
-      mangel: titel.textContent,
-      behoben: 'Dieselbe Checkout-Seite nach der Korrektur: Das E-Mail-Feld ist beschriftet, der Knopf „Weiter“ hat kräftigen Kontrast, das Produktbild hat den Alternativtext „Shirt, blau“.'
+  // Etagen: Licht und Farbe gehen an, wenn der Aufzug da ist. Kassenzettel: werden einmal gedruckt.
+  var schalte = function (elemente, klasse, rand) {
+    var b = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add(klasse);
+        b.unobserve(e.target);
+      });
+    }, { rootMargin: rand });
+    elemente.forEach(function (el) { b.observe(el); });
+  };
+  schalte(document.querySelectorAll('[data-etage]'), 'an', '0px 0px -45% 0px');
+  schalte(document.querySelectorAll('.schlitz'), 'gedruckt', '0px 0px -25% 0px');
+
+  // Lampe: Der Zeiger (am Handy der Scrollstand) beleuchtet die Wände, Schatten fallen von ihm weg.
+  var waende = document.querySelectorAll('[data-licht]');
+  if (waende.length) {
+    var x = window.innerWidth * 0.3;
+    var y = window.innerHeight * 0.25;
+    var geplant = false;
+    var beleuchte = function () {
+      geplant = false;
+      waende.forEach(function (w) {
+        var r = w.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+        w.style.setProperty('--mx', (x - r.left) + 'px');
+        w.style.setProperty('--my', (y - r.top) + 'px');
+        w.querySelectorAll('.wirft').forEach(function (t) {
+          var q = t.getBoundingClientRect();
+          var dx = q.left + q.width / 2 - x;
+          var dy = q.top + q.height / 2 - y;
+          var d = Math.hypot(dx, dy) || 1;
+          var weite = Math.min(20, 5 + d / 45);
+          t.style.setProperty('--sx', (dx / d * weite).toFixed(1));
+          t.style.setProperty('--sy', (dy / d * weite).toFixed(1));
+        });
+      });
     };
-    umschalter.hidden = false;
-    umschalter.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-zustand]');
-      if (!k) return;
-      var zustand = k.getAttribute('data-zustand');
-      zeichnung.classList.toggle('behoben', zustand === 'behoben');
-      titel.textContent = TITEL[zustand];
-      umschalter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === k)); });
-    });
+    var plane = function () { if (!geplant) { geplant = true; requestAnimationFrame(beleuchte); } };
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; plane(); } }, { passive: true });
+    window.addEventListener('scroll', plane, { passive: true });
+    window.addEventListener('resize', plane);
+    plane();
   }
 })();

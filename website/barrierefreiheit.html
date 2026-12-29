@@ -8,67 +8,58 @@
   <link rel="canonical" href="https://bfsg-checkup.de/barrierefreiheit">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#e6edee">
+  <meta name="theme-color" content="#0b5a43">
   <link rel="stylesheet" href="style.css">
   <script src="menue.js" defer></script>
 </head>
-<body>
+<body class="unterseite">
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-  <div class="bogen">
-    <div class="rahmen">
-      <div class="felder" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-      <div class="felder-l" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
 
-      <header class="kopf">
-        <a class="marke" href="./" aria-label="bfsg-checkup.de, zur Startseite">
-          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="17.5" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24.4 24.4L31 31" stroke="currentColor" stroke-width="3.6" stroke-linecap="square"/><path class="haken" d="M13.4 17.9l3 3 5.1-5.7" fill="none" stroke-width="2.4" stroke-linecap="square"/></svg>
-          <span>bfsg-checkup.de</span>
-        </a>
-        <button class="burger" type="button" aria-expanded="false" aria-controls="menue" hidden>
-          <span class="nur-vorlesen">Menü</span>
-          <svg class="auf" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
-          <svg class="zu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
-        </button>
-        <nav class="navi" id="menue" aria-label="Hauptnavigation">
-          <ul>
-            <li><a href="./#warum">Warum</a></li>
-            <li><a href="./#ablauf">Ablauf</a></li>
-            <li><a href="./#pakete">Pakete</a></li>
-            <li><a href="./#faq">Fragen</a></li>
-            <li><a class="knopf" href="./#kontakt">Erst-Befund anfordern</a></li>
-          </ul>
-        </nav>
-      </header>
-
-        <main id="inhalt" class="text">
-    <div class="huelle schmal">
-      <h1>Erklärung zur Barrierefreiheit</h1>
-      <p>Wer Barrierefreiheit prüft, sollte selbst barrierefrei sein. Diese Website soll die Anforderungen der WCAG 2.1 in Stufe AA erfüllen.</p>
-
-      <h2>Stand der Vereinbarkeit</h2>
-      <p>Die Website ist nach unserer Prüfung mit den Anforderungen der WCAG 2.1 Stufe AA vereinbar.</p>
-
-      <h2>Wie wir geprüft haben</h2>
+  <header class="kopf">
+    <a class="marke" href="./" aria-label="bfsg-checkup.de, zur Startseite">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="marke-rampe" d="M1 29 18 22.5h13V29z"/><path class="marke-tuer" d="M19 4h10v18.5H19z"/><circle cx="21.6" cy="14" r="1.3"/></svg>
+      <span>bfsg-checkup.de</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menue" hidden>
+      <span class="burger-text">Menü</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="auf" d="M3 7h18M3 12h18M3 17h18"/><path class="zu" d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <nav class="navi" id="menue" aria-label="Hauptnavigation">
       <ul>
-        <li>Automatischer Test aller Seiten mit axe-core gegen WCAG 2.1 A und AA</li>
-        <li>Bedienung ausschließlich mit der Tastatur, sichtbarer Fokus</li>
-        <li>Darstellung bei 320 Pixel Breite und bei 200 % Vergrößerung</li>
-        <li>Einfache, klare Struktur mit Überschriften, Landmarken und Sprungmarke zum Inhalt</li>
+        <li><a href="./#gesetz">Gesetz</a></li>
+        <li><a href="./#ablauf">Ablauf</a></li>
+        <li><a href="./#pakete">Preise</a></li>
+        <li><a href="./#faq">Fragen</a></li>
+        <li><a class="knopf" href="./#kontakt">Erst-Befund anfordern</a></li>
       </ul>
-      <p>Letzte Prüfung: Dezember 2026</p>
+    </nav>
+  </header>
 
-      <h2>Barriere gefunden?</h2>
-      <p>Wenn Ihnen auf dieser Website eine Barriere auffällt, schreiben Sie uns bitte an <a href="mailto:kontakt@bfsg-checkup.de?subject=Barriere%20auf%20bfsg-checkup.de">kontakt@bfsg-checkup.de</a>. Wir antworten innerhalb von 2 Werktagen.</p>
+  <main id="inhalt">
+    <h1>Erklärung zur Barrierefreiheit</h1>
+    <p>Wer Barrierefreiheit prüft, sollte selbst barrierefrei sein. Diese Website soll die Anforderungen der WCAG 2.1 in Stufe AA erfüllen.</p>
 
-      <p><a href="./">Zurück zur Startseite</a></p>
-    </div>
+    <h2>Stand der Vereinbarkeit</h2>
+    <p>Die Website ist nach unserer Prüfung mit den Anforderungen der WCAG 2.1 Stufe AA vereinbar.</p>
+
+    <h2>Wie wir geprüft haben</h2>
+    <ul>
+      <li>Automatischer Test aller Seiten mit axe-core gegen WCAG 2.1 A und AA</li>
+      <li>Bedienung ausschließlich mit der Tastatur, sichtbarer Fokus</li>
+      <li>Darstellung bei 320 Pixel Breite und bei 200 % Vergrößerung</li>
+      <li>Einfache, klare Struktur mit Überschriften, Landmarken und Sprungmarke zum Inhalt</li>
+    </ul>
+    <p>Letzte Prüfung: Dezember 2026</p>
+
+    <h2>Barriere gefunden?</h2>
+    <p>Wenn Ihnen auf dieser Website eine Barriere auffällt, schreiben Sie uns bitte an <a href="mailto:kontakt@bfsg-checkup.de?subject=Barriere%20auf%20bfsg-checkup.de">kontakt@bfsg-checkup.de</a>. Wir antworten innerhalb von 2 Werktagen.</p>
+
+    <p><a href="./">Zurück zur Startseite</a></p>
   </main>
 
-      <footer class="fuss">
-        <span>© 2026 bfsg-checkup.de</span>
-        <nav aria-label="Rechtliches"><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="barrierefreiheit.html" aria-current="page">Barrierefreiheit</a></li></ul></nav>
-      </footer>
-    </div>
-  </div>
+  <footer class="fuss">
+    <span>© 2026 bfsg-checkup.de</span>
+    <nav aria-label="Rechtliches"><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="barrierefreiheit.html" aria-current="page">Barrierefreiheit</a></li></ul></nav>
+  </footer>
 </body>
 </html>

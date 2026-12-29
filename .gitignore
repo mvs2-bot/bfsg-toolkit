@@ -4,3 +4,5 @@ test/*-konfig.json
 .hallmark/
 website/.hallmark/
 kunden/
+modell/aus/
+__pycache__/

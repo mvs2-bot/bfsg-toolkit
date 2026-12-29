@@ -11,7 +11,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { REGELN } from '../src/regeln-de.mjs';
 import { CHECKLISTE } from '../src/checkliste.mjs';
 
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 
 function starte(port, antworte) {
   return new Promise((ok, fehler) => {
@@ -107,7 +107,7 @@ async function sonderfaelle() {
   assert.equal(banner.seite('Start').reflow.horizontalesScrollen, false, 'Zustimmung aus localStorage übernehmen');
 }
 
-// Startseite bedienen: Kurz-Check, Anfrageformular, Paketauswahl, Umschalter in Fig. 1. In jedem Zustand 0 Verstöße.
+// Startseite bedienen: Kurz-Check, Anfrageformular, Paketauswahl, Anhänger am Laden, Rampenfahrt. In jedem Zustand 0 Verstöße.
 async function bedienung() {
   const browser = await chromium.launch();
   try {
@@ -130,8 +130,16 @@ async function bedienung() {
     await p.getByLabel('10 oder mehr').check();
     assert.match(await urteil.innerText(), /voraussichtlich unter das BFSG/);
 
-    await p.getByRole('button', { name: 'Behoben' }).click();
-    assert.match(await p.locator('#fig1-t').textContent(), /nach der Korrektur/);
+    // Startbild: Sind alle vier Anhänger angeklickt, ändert sich die Überschrift. Ohne WebGL2 fehlen die Anhänger.
+    if (await p.locator('.buehne.gemalt').waitFor({ timeout: 20000 }).then(() => true, () => false)) {
+      for (const name of ['Schild streichen', 'Auspacken', 'Klinke und Rampe', 'Beschriften']) await p.getByRole('button', { name }).click();
+      await p.getByRole('heading', { level: 1, name: 'Hier kommt jeder rein.' }).waitFor({ timeout: 30000 });
+    } else {
+      assert.equal(await p.locator('[data-ersatz] img').isVisible(), true, 'Standbild fehlt');
+    }
+    // Rampenfahrt: Der dritte Text gehört zum Ende des Abschnitts.
+    await p.evaluate(() => { const r = document.querySelector('[data-rampe]'); scrollTo(0, r.offsetTop + r.offsetHeight - innerHeight); });
+    await p.locator('.rampe-schritte li:nth-child(3).da').waitFor({ timeout: 20000 });
 
     await p.getByRole('link', { name: 'Monitoring anfragen' }).click();
     assert.equal(await p.getByLabel('Anliegen').inputValue(), 'Monitoring');
