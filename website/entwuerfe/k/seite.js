@@ -64,7 +64,8 @@ const ul={},U=n=>ul[n]??=gl.getUniformLocation(P,n);
 const neu=q=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
 gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
 const TAN={breit:[18/52,18/52*900/1600],hoch:[18/64*900/1350,18/64]};
-const saetze={};const satz=k=>{const id=(hoch()?'hoch-':'breit-')+(k||'0');return saetze[id]??=(async()=>{const bl=await Promise.all(['f','g','r'].map(async x=>createImageBitmap(await(await fetch(`m/${id}-${x}.webp`)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})));
+const lade=async(url,noch=2)=>{try{const a=await fetch(url,noch<2?{cache:'reload'}:{});if(!a.ok)throw new Error(url+' '+a.status);return await createImageBitmap(await a.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(!noch)throw e;await new Promise(r=>setTimeout(r,400));return lade(url,noch-1)}};
+const saetze={};const satz=k=>{const id=(hoch()?'hoch-':'breit-')+(k||'0');return saetze[id]??=(async()=>{const bl=await Promise.all(['f','g','r'].map(x=>lade(`m/${id}-${x}.webp`)));
   const kl=document.createElement('canvas'),W=kl.width=160,H=kl.height=Math.round(160*bl[0].height/bl[0].width),x=kl.getContext('2d',{willReadFrequently:true});x.drawImage(bl[1],0,bl[0].height,bl[0].width,bl[0].height,0,0,W,H);
   return {t:bl.map(neu),tiefe:x.getImageData(0,0,W,H),W,H}})()};
 let A,Bn,pA=[0,0,0,0],pB=[0,0,0,0],wz=[0,0],wr=0,nicht=1,hub=0,hubZiel=0,R=[0,0,1,1],dpr=1,tH,tM;
@@ -81,11 +82,14 @@ function lichtort(qx,qy){const u=(qx*c.width-R[0])/R[2],v=(qy*c.height-R[1])/R[3
   z-=1.75;return [(u-.5)*2*T[0]*z,(.5-v)*2*T[1]*z,-z]}
 function zeichne(){if(!A||!tH)return;const T=TAN[hoch()?'hoch':'breit'],b=Bn||A;[...A.t,...b.t,tH,tM].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});['fA','gA','rA','fB','gB','rB','tH','tM'].forEach((n,i)=>gl.uniform1i(U(n),i));
   gl.uniform4f(U('pA'),...pA);gl.uniform4f(U('pB'),...pB);gl.uniform4f(U('mr'),...R);gl.uniform2f(U('res'),c.width,c.height);gl.uniform2f(U('tan2'),...T);gl.uniform2f(U('wz'),...wz);
-  const h=FARBEN[farbe];gl.uniform3f(U('base'),...[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2)));gl.uniform3f(U('L'),...L);gl.uniform1f(U('dpr'),dpr);gl.uniform1f(U('wr'),wr);gl.uniform1f(U('nicht'),nicht);gl.uniform1f(U('hub'),hub);gl.uniform1f(U('zeilen'),zeilenH);gl.uniform1f(U('licht'),1);gl.drawArrays(gl.TRIANGLES,0,3)}
+  const h=FARBEN[farbe];gl.uniform3f(U('base'),...[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2)));gl.uniform3f(U('L'),...L);gl.uniform1f(U('dpr'),dpr);gl.uniform1f(U('wr'),wr);gl.uniform1f(U('nicht'),nicht);gl.uniform1f(U('hub'),hub*hubZiel);gl.uniform1f(U('zeilen'),zeilenH);gl.uniform1f(U('licht'),1);gl.drawArrays(gl.TRIANGLES,0,3)}
 // Langsame Geräte: Auflösung stufenweise senken statt ruckeln
 let guete=1,alt=0,langsam=0;const takt=t=>{const d=t-alt;alt=t;if(d>34&&d<400)langsam++;else if(d<24)langsam=Math.max(0,langsam-1);if(langsam>14&&guete>.5){guete*=.75;langsam=0;mass();schreibe()}};
-const anim=new Set();let lauft=false;const start=()=>{if(!lauft){lauft=true;requestAnimationFrame(bild)}};
-function bild(t){let n=false;for(const a of [...anim]){if(a(t)===false)anim.delete(a);else n=true}Ziel=lichtort(mx,my);const d=Math.hypot(...L.map((v,i)=>v-Ziel[i]));L=L.map((v,i)=>v+(Ziel[i]-v)*(ruhig?1:.11));zeichne();takt(t);if(n||anim.size||d>.004)requestAnimationFrame(bild);else lauft=false}
+const anim=new Set();let lauft=false,scharf=false,rb;
+const start=()=>{if(lauft)return;lauft=true;clearTimeout(rb);if(scharf){scharf=false;mass();schreibe()}requestAnimationFrame(bild)};
+// Steht das Licht still, einmal in voller Auflösung zeichnen
+const standbild=()=>{if(guete===1)return;rb=setTimeout(()=>{if(lauft)return;const g=guete;guete=1;mass();schreibe();zeichne();guete=g;scharf=true},180)};
+function bild(t){let n=false;for(const a of [...anim]){if(a(t)===false)anim.delete(a);else n=true}Ziel=lichtort(mx,my);const d=Math.hypot(...L.map((v,i)=>v-Ziel[i]));L=L.map((v,i)=>v+(Ziel[i]-v)*(ruhig?1:.11));zeichne();takt(t);if(n||anim.size||d>.004)requestAnimationFrame(bild);else{lauft=false;standbild()}}
 const tween=(ms,f,ende)=>{let t0;anim.add(t=>{t0??=t;const p=ruhig?1:Math.min(1,(t-t0)/ms);f(p);if(p===1){ende&&ende();return false}});start()};
 B.addEventListener('pointermove',e=>{intro=false;const b=B.getBoundingClientRect();mx=(e.clientX-b.left)/b.width;my=(e.clientY-b.top)/b.height;start()});
 let intro=true;const weich=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -95,12 +99,12 @@ const an=new Set();let fertigWelle=null;const melde=(a,b)=>{S.textContent='';con
 document.querySelectorAll('[data-k]').forEach(t=>t.addEventListener('click',async()=>{const k=t.dataset.k;if(an.has(k))return;an.add(k);t.classList.add('fort');melde(...TEXT[k]);const r=t.getBoundingClientRect(),b=B.getBoundingClientRect();const o=[(r.left+16-b.left)*dpr,(r.top+r.height/2-b.top)*dpr];
   const s=await satz(['1','2'].filter(x=>an.has(x)).join(''));if(fertigWelle)fertigWelle();Bn=s;pB=['1','2','3','4'].map(x=>an.has(x)?1:0);wz=o;const max=Math.hypot(c.width,c.height)/dpr;let gueltig=true;fertigWelle=()=>{gueltig=false;A=Bn;Bn=null;pA=[...pB];wr=0;fertigWelle=null};
   tween(2100,p=>{if(gueltig)wr=8+max*(p*.35+p*p*.65)},()=>{if(gueltig)fertigWelle()});
-  if(an.size===4)setTimeout(()=>{$('[data-titel]').textContent='Hier kommt jeder rein.';c.setAttribute('aria-label','Derselbe Laden, jetzt in Farbe: lesbares Schild, Ware im Schaufenster, Rampe, Türgriff und beschriftete Klingeln.');melde('Jetzt stimmt der Satz.','Genau das machen wir mit Ihrem Shop: prüfen für 390\u00a0€, umbauen ab 1.500\u00a0€, zum Festpreis.');tween(900,p=>nicht=1-weich(p),()=>tween(800,p=>hub=hubZiel*weich(p)))},ruhig?0:2300);
+  if(an.size===4)setTimeout(()=>{$('[data-titel]').textContent='Hier kommt jeder rein.';c.setAttribute('aria-label','Derselbe Laden, jetzt in Farbe: lesbares Schild, Ware im Schaufenster, Rampe, Türgriff und beschriftete Klingeln.');melde('Jetzt stimmt der Satz.','Genau das machen wir mit Ihrem Shop: prüfen für 390\u00a0€, umbauen ab 1.500\u00a0€, zum Festpreis.');tween(900,p=>nicht=1-weich(p),()=>tween(800,p=>hub=weich(p)))},ruhig?0:2300);
   const n=[...document.querySelectorAll('[data-k]')].find(x=>!an.has(x.dataset.k));if(n&&document.activeElement===t)n.focus({preventScroll:true})}));
 // Umschalter nur für den Entwurf
 const knopf=(ort,namen,wert,setze,stil)=>namen.forEach(n=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',n===wert());stil(b,n);b.onclick=()=>{setze(n);ort.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};ort.append(b)});
 knopf($('[data-farben]'),Object.keys(FARBEN),()=>farbe,n=>{farbe=n;document.documentElement.style.setProperty('--grund',FARBEN[n]);start();zeichne()},(b,n)=>b.style.setProperty('--c',FARBEN[n]));
-knopf($('[data-schriften]'),Object.keys(SCHRIFTEN),()=>schrift,async n=>{const [g,f]=SCHRIFTEN[n];await document.fonts.load(`${g} 40px ${f}`,'Hier');schrift=n;schreibe();if(an.size===4)hub=hubZiel;zeichne()},(b,n)=>{b.textContent='a';b.style.fontFamily=SCHRIFTEN[n][1];b.style.fontWeight=SCHRIFTEN[n][0]});
-let fassung;async function auf(){const f=hoch();mass();if(f!==fassung){fassung=f;A=await satz(['1','2'].filter(x=>an.has(x)).join(''));mass()}schreibe();if(an.size===4)hub=hubZiel;zeichne();start()}
+knopf($('[data-schriften]'),Object.keys(SCHRIFTEN),()=>schrift,async n=>{const [g,f]=SCHRIFTEN[n];await document.fonts.load(`${g} 40px ${f}`,'Hier');schrift=n;schreibe();zeichne()},(b,n)=>{b.textContent='a';b.style.fontFamily=SCHRIFTEN[n][1];b.style.fontWeight=SCHRIFTEN[n][0]});
+let fassung;async function auf(){const f=hoch();mass();if(f!==fassung){fassung=f;A=await satz(['1','2'].filter(x=>an.has(x)).join(''));mass()}schreibe();zeichne();start()}
 (async()=>{await document.fonts.load('400 40px Gasoek','Hier');mx=ruhig?.3:-.05;my=ruhig?.3:.05;await auf();L=lichtort(mx,my);if(!ruhig)tween(3200,p=>{if(!intro)return;const e=weich(p);const h=hoch();mx=-.05+e*(h?.6:.42);my=.05+Math.sin(e*Math.PI)*.28+e*(h?.24:.3)});document.documentElement.dataset.fertig='1';for(const k of ['1','2','12'])await satz(k)})();
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(auf,60)}).observe(B);
