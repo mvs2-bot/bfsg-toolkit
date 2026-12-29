@@ -1,0 +1,31 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Entwurf 2: Hören</title>
+<link rel="stylesheet" href="../s/basis.css"><link rel="stylesheet" href="seite.css"></head><body>
+<main class="buehne" data-buehne>
+  <section class="hell" aria-label="So sieht der Shop aus">
+    <div class="shop">
+      <div class="leiste"><b>Lampenladen</b><span class="nav">Tischlampen</span><span class="nav">Stehlampen</span><i data-i="1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><i data-i="2"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20Z"/></svg></i><i data-i="3"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10L21 7.5H7M10 20h.01M17 20h.01"/></svg></i></div>
+      <div class="regal">
+        <div class="ware"><img src="lampe-a.webp" alt=""><p><b>Pilz 60</b><span>189 €</span></p><em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></div>
+        <div class="ware"><img src="lampe-b.webp" alt=""><p><b>Reiher</b><span>129 €</span></p><em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></div>
+        <div class="ware"><img src="lampe-c.webp" alt=""><p><b>Drei Monde</b><span>240 €</span></p><em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></div>
+      </div>
+    </div>
+    <p class="gross">So sieht<br>Ihr Shop aus.</p>
+  </section>
+  <section class="dunkel" aria-label="So klingt der Shop">
+    <div class="shop" aria-hidden="true">
+      <div class="leiste"><b class="w" data-t="0">Link</b><span class="nav w">Link</span><span class="nav w">Link</span><i class="w" data-t="1">Schaltfläche</i><i class="w" data-t="2">Schaltfläche</i><i class="w" data-t="3">Schaltfläche</i></div>
+      <div class="regal">
+        <div class="ware"><div class="bild" data-t="4"><span class="w">Grafik</span><span class="w">IMG_</span><span class="w">4711</span><span class="w">.JPG</span></div><p></p><em class="w" data-t="5">Schaltfläche</em></div>
+        <div class="ware"><div class="bild" data-t="6"><span class="w">Grafik</span><span class="w">DSC_</span><span class="w">0042</span><span class="w">.JPG</span></div><p></p><em class="w" data-t="7">Schaltfläche</em></div>
+        <div class="ware"><div class="bild" data-t="8"><span class="w">Grafik</span><span class="w">Unbe-</span><span class="w">nannt</span><span class="w">-1</span></div><p></p><em class="w" data-t="9">Schaltfläche</em></div>
+      </div>
+    </div>
+    <p class="gross">So klingt er<br>für Blinde.</p>
+  </section>
+  <header class="kopf"><a href="#">bfsg-checkup.de</a><nav><a href="#">Pakete</a><a href="#">Fragen</a><a class="cta" href="#">Kostenlosen Erst-Befund anfordern</a></nav></header>
+  <div class="griff" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+  <label class="weg" for="r">Anteil sehen und hören</label><input class="regler" id="r" type="range" min="0" max="100" value="50">
+  <button class="ton" type="button" data-ton><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span>Shop vorlesen lassen</span></button>
+</main>
+<script src="seite.js"></script></body></html>
